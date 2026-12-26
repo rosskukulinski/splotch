@@ -81,4 +81,40 @@ struct RegionTests {
         let page = PreparedPage.raster(image, size: 240)
         #expect(page.regions?.regionCount == 2)
     }
+
+    /// A gray image from a per-pixel function (0 = black, 255 = white).
+    func grayImage(_ side: Int, _ value: (Int, Int) -> UInt8) -> CGImage {
+        var pixels = [UInt8](repeating: 255, count: side * side)
+        for y in 0..<side { for x in 0..<side { pixels[y * side + x] = value(x, y) } }
+        return CGImage(
+            width: side, height: side, bitsPerComponent: 8, bitsPerPixel: 8, bytesPerRow: side,
+            space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGBitmapInfo(rawValue: 0),
+            provider: CGDataProvider(data: Data(pixels) as CFData)!, decode: nil,
+            shouldInterpolate: false, intent: .defaultIntent
+        )!
+    }
+
+    @Test func photosWithUnevenLightingStayPaper() throws {
+        // Paper fades from bright (left) to a dim 140 (right); the outline is 30% of local paper.
+        let image = grayImage(400) { x, y in
+            let paper = 250 - 110 * x / 399
+            let onLine = (y >= 100 && y < 108 || y >= 292 && y < 300) && x >= 100 && x < 300
+                || (x >= 100 && x < 108 || x >= 292 && x < 300) && y >= 100 && y < 300
+            return UInt8(onLine ? paper * 3 / 10 : paper)
+        }
+        let page = PreparedPage.raster(image, size: 400)
+        #expect(page.regions?.regionCount == 2)
+        let coverage = try #require(page.coverage)
+        // Dim paper near the right edge must not turn into gray "ink".
+        #expect(coverage[200 * 400 + 380] < 32)
+        #expect(coverage[200 * 400 + 250] < 32)
+    }
+
+    @Test func bigBlackShapesStayInk() throws {
+        let image = grayImage(400) { x, y in (x >= 100 && x < 300 && y >= 100 && y < 300) ? 20 : 245 }
+        let page = PreparedPage.raster(image, size: 400)
+        let coverage = try #require(page.coverage)
+        #expect(coverage[200 * 400 + 200] > 200)
+        #expect(page.regions?.regionCount == 1)
+    }
 }

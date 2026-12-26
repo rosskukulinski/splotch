@@ -33,34 +33,99 @@ public struct PreparedPage: @unchecked Sendable {
     }
 
     /// Imported art (a printable, a scan, a photo of a drawing): converted to gray,
-    /// levels stretched so paper turns white, walls dilated a pixel to seal hairline gaps.
+    /// lighting flattened so a shadowed corner reads as paper, levels stretched so paper
+    /// turns white, and walls dilated a pixel to seal hairline gaps.
     public static func raster(_ image: CGImage, size: Int = ColoringSession.defaultSize) -> PreparedPage {
-        let count = size * size
-        var gray = [UInt8](repeating: 255, count: count)
+        let fit = CGFloat(size) * 0.96
+        let scale = Swift.min(fit / CGFloat(image.width), fit / CGFloat(image.height))
+        let width = Swift.max(1, Int((CGFloat(image.width) * scale).rounded()))
+        let height = Swift.max(1, Int((CGFloat(image.height) * scale).rounded()))
+
+        // 1. The picture alone, in gray (transparency becomes white paper).
+        var gray = [UInt8](repeating: 255, count: width * height)
         gray.withUnsafeMutableBytes { buffer in
             guard let context = CGContext(
                 data: buffer.baseAddress,
-                width: size,
-                height: size,
+                width: width,
+                height: height,
                 bitsPerComponent: 8,
-                bytesPerRow: size,
+                bytesPerRow: width,
                 space: CGColorSpaceCreateDeviceGray(),
                 bitmapInfo: CGImageAlphaInfo.none.rawValue
             ) else { return }
             context.setFillColor(gray: 1, alpha: 1)
-            context.fill(CGRect(x: 0, y: 0, width: size, height: size))
-            let side = CGFloat(size) * 0.96
-            let scale = Swift.min(side / CGFloat(image.width), side / CGFloat(image.height))
-            let w = CGFloat(image.width) * scale, h = CGFloat(image.height) * scale
+            context.fill(CGRect(x: 0, y: 0, width: width, height: height))
             context.interpolationQuality = .high
-            context.draw(image, in: CGRect(x: (CGFloat(size) - w) / 2, y: (CGFloat(size) - h) / 2, width: w, height: h))
+            context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
         }
-        var coverage = [UInt8](repeating: 0, count: count)
-        for index in 0..<count {
-            let g = Int(gray[index])
-            coverage[index] = g <= 96 ? 255 : (g >= 200 ? 0 : UInt8((200 - g) * 255 / 104))
+
+        // 2. Even out the lighting before thresholding.
+        flattenLighting(&gray, width: width, height: height)
+
+        // 3. Center it on the square page and turn levels into ink coverage.
+        var coverage = [UInt8](repeating: 0, count: size * size)
+        let left = (size - width) / 2, top = (size - height) / 2
+        for y in 0..<height {
+            let row = (top + y) * size + left
+            for x in 0..<width {
+                let g = Int(gray[y * width + x])
+                let ink: Int = g <= 96 ? 255 : (g >= 200 ? 0 : (200 - g) * 255 / 104)
+                coverage[row + x] = UInt8(ink)
+            }
         }
         return PreparedPage(size: size, coverage: coverage, wallDilation: 1)
+    }
+
+    /// Divides each pixel by the local paper brightness, estimated from block maxima
+    /// (lines are thin, so every block contains some paper). A 3×3 max spread lets
+    /// blocks inside a dark shape borrow nearby paper, and a floor of 55% of the
+    /// brightest paper keeps large black fills black.
+    static func flattenLighting(_ gray: inout [UInt8], width: Int, height: Int, block: Int = 32) {
+        let columns = (width + block - 1) / block, rows = (height + block - 1) / block
+        var maxima = [Int](repeating: 0, count: columns * rows)
+        for y in 0..<height {
+            let rowBase = (y / block) * columns
+            for x in 0..<width {
+                let b = rowBase + x / block
+                let g = Int(gray[y * width + x])
+                if g > maxima[b] { maxima[b] = g }
+            }
+        }
+        var paper = [Double](repeating: 0, count: columns * rows)
+        for by in 0..<rows {
+            for bx in 0..<columns {
+                var m = 0
+                for dy in -1...1 {
+                    for dx in -1...1 {
+                        let yy = by + dy, xx = bx + dx
+                        if yy >= 0, yy < rows, xx >= 0, xx < columns { m = Swift.max(m, maxima[yy * columns + xx]) }
+                    }
+                }
+                paper[by * columns + bx] = Double(m)
+            }
+        }
+        let brightest = paper.max() ?? 255
+        let floor = Swift.max(48.0, brightest * 0.55)
+        guard brightest > 0 else { return }
+
+        for y in 0..<height {
+            let fy = (Double(y) + 0.5) / Double(block) - 0.5
+            let y0 = Swift.min(rows - 1, Swift.max(0, Int(fy.rounded(.down))))
+            let y1 = Swift.min(rows - 1, y0 + 1)
+            let ty = Swift.min(1, Swift.max(0, fy - Double(y0)))
+            for x in 0..<width {
+                let fx = (Double(x) + 0.5) / Double(block) - 0.5
+                let x0 = Swift.min(columns - 1, Swift.max(0, Int(fx.rounded(.down))))
+                let x1 = Swift.min(columns - 1, x0 + 1)
+                let tx = Swift.min(1, Swift.max(0, fx - Double(x0)))
+                let topRow: Double = paper[y0 * columns + x0] * (1 - tx) + paper[y0 * columns + x1] * tx
+                let bottomRow: Double = paper[y1 * columns + x0] * (1 - tx) + paper[y1 * columns + x1] * tx
+                let local: Double = Swift.max(floor, topRow * (1 - ty) + bottomRow * ty)
+                let i = y * width + x
+                let normalized: Double = Double(gray[i]) * 255 / local
+                gray[i] = UInt8(Swift.min(255, normalized))
+            }
+        }
     }
 }
 

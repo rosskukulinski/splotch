@@ -99,9 +99,10 @@ inside the lines.
   - stained glass from random chords inside a frame shape;
   - packed bubbles;
   - name art from rounded glyph outlines with star and heart doodles.
-- **Imported pictures** (a printable or a photo of a drawing) get leveled to
-  black-on-white, their hairline gaps are sealed, and then they behave like any
-  other page.
+- **Imported pictures** (a printable or a photo of a drawing) get their lighting
+  flattened (each spot is compared with the brightest paper near it, so shadows
+  and the paper's edge don't turn into ink), are leveled to black-on-white, have
+  their hairline gaps sealed, and then behave like any other page.
 
 Growing the library needs a pipeline, not just more drawings: author or convert
 pages (for example a `potrace` recipe for scanned art), then validate them, then
@@ -220,9 +221,10 @@ gallery with blank pages.
 
 ## Testing
 
-- `make test`: 36 Swift Testing cases covering:
+- `make test`: 38 Swift Testing cases covering:
   - SVG paths, arcs, transforms and styles, and the potrace output format;
-  - region labeling (gaps, crosses, specks);
+  - region labeling (gaps, crosses, specks) and photo import under uneven
+    lighting;
   - fill, stay-in-lines, eraser, undo/redo, blank-page flood fill and stamps;
   - snapshots and PNG round-trips;
   - generators (every generator makes a colorable page and is deterministic);

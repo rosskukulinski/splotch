@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
-  <!-- Happy Rainbow (easy). Six bands are stacked half-disks, biggest first; the grassy
+  <!-- Rainbow Day (easy). Six bands are stacked half-disks, biggest first; the grassy
        hill hides their flat bottoms and the two clouds cover the rainbow's ends. -->
   <g fill="#fff" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
     <path d="M880 142 L958 172 L880 202 Z"/>

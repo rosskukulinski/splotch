@@ -23,7 +23,7 @@ pictures are stored on the iPad and survive updates.
 - An [Apple Developer Program](https://developer.apple.com/programs/) membership
   for the OTA route. Development signing is what lets `ota` skip TestFlight and App
   Review.
-- A Mac with **full Xcode** (15.3 or newer), signed in to that Apple account
+- A Mac with **full Xcode** (16 or newer, for Swift 6), signed in to that Apple account
   (Xcode → Settings → Accounts). The Command Line Tools alone can't archive iOS apps.
 - [XcodeGen](https://github.com/yonaskolb/XcodeGen): `brew install xcodegen`.
 - For OTA: a [Cloudflare](https://dash.cloudflare.com/) account with R2 enabled, a
