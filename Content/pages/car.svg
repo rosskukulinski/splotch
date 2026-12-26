@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <!-- Little Car (easy). Road, sun and clouds first; the car body, then its
+       windows and lights; the wheels go on last so they cover the body's lower edge. -->
+  <g fill="#fff" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-20 810 L1020 810 L1020 1020 L-20 1020 Z"/>
+    <rect x="-60" y="880" width="140" height="50" rx="25"/>
+    <rect x="200" y="880" width="140" height="50" rx="25"/>
+    <rect x="460" y="880" width="140" height="50" rx="25"/>
+    <rect x="720" y="880" width="140" height="50" rx="25"/>
+    <rect x="980" y="880" width="140" height="50" rx="25"/>
+    <path d="M220 141 L298 170 L220 199 Z"/>
+    <path d="M226 185 L261 261 L185 226 Z"/>
+    <path d="M199 220 L170 298 L141 220 Z"/>
+    <path d="M155 226 L79 261 L114 185 Z"/>
+    <path d="M120 199 L42 170 L120 141 Z"/>
+    <path d="M114 155 L79 79 L155 114 Z"/>
+    <path d="M141 120 L170 42 L199 120 Z"/>
+    <path d="M185 114 L261 79 L226 155 Z"/>
+    <circle cx="170" cy="170" r="70"/>
+    <path d="M560 200 A40 40 0 0 1 590 130 A60 60 0 0 1 700 110 A50 50 0 0 1 780 160 A35 35 0 0 1 770 220 L590 220 A20 20 0 0 1 560 200 Z"/>
+    <path d="M830 330 A30 30 0 0 1 850 275 A45 45 0 0 1 935 290 A30 30 0 0 1 940 345 L860 345 A16 16 0 0 1 830 330 Z"/>
+    <path d="M140 690 L140 570 C140 515 170 490 220 488 L292 485 C305 370 365 300 470 300 L560 300 C640 300 690 390 712 482 L805 492 C850 498 872 530 872 575 L872 690 Q872 722 840 722 L172 722 Q140 722 140 690 Z"/>
+    <path d="M320 470 C333 385 378 330 468 330 L488 330 L488 470 Z"/>
+    <path d="M522 470 L522 330 L555 330 C622 330 662 400 682 470 Z"/>
+    <path d="M505 478 L505 640" fill="none"/>
+    <path d="M425 528 L439 561 L474 564 L448 587 L456 622 L425 604 L394 622 L402 587 L376 564 L411 561 Z"/>
+    <path d="M540 520 L580 520" fill="none"/>
+    <ellipse cx="838" cy="560" rx="22" ry="30"/>
+    <circle cx="180" cy="560" r="24"/>
+    <rect x="828" y="650" width="70" height="46" rx="20"/>
+    <rect x="114" y="650" width="60" height="46" rx="20"/>
+    <circle cx="300" cy="722" r="88"/>
+    <circle cx="300" cy="722" r="40"/>
+    <circle cx="710" cy="722" r="88"/>
+    <circle cx="710" cy="722" r="40"/>
+  </g>
+</svg>

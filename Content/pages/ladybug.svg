@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <!-- Little Ladybug (easy). The leaf and the ladybug share one tilted frame.
+       Back to front: stem, leaf, veins, dewdrops, legs, antennae, body, spots, head. -->
+  <g fill="#fff" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" transform="rotate(15 500 500)">
+    <!-- stem and leaf -->
+    <path d="M 482 880 L 518 880 L 520 955 Q 500 970 480 955 Z"/>
+    <path d="M 500 905 C 440 870, 175 735, 168 500 C 162 300, 330 160, 500 70 C 670 160, 838 300, 832 500 C 825 735, 560 870, 500 905 Z"/>
+    <path d="M 500 896 C 494 650, 504 350, 500 84" fill="none"/>
+    <path d="M 500 866 Q 450 820 414 762 M 500 796 Q 420 740 362 662 M 500 724 Q 452 694 420 652" fill="none"/>
+    <path d="M 500 866 Q 550 820 586 762 M 500 796 Q 580 740 638 662 M 500 724 Q 548 694 580 652" fill="none"/>
+    <!-- dewdrops -->
+    <path d="M 300 262 C 314 284, 326 300, 326 314 C 326 330, 314 340, 300 340 C 286 340, 274 330, 274 314 C 274 300, 286 284, 300 262 Z"/>
+    <path d="M 286 316 Q 286 328 296 330" fill="none"/>
+    <path d="M 745 382 C 759 404, 771 420, 771 434 C 771 450, 759 460, 745 460 C 731 460, 719 450, 719 434 C 719 420, 731 404, 745 382 Z"/>
+    <path d="M 731 436 Q 731 448 741 450" fill="none"/>
+    <g transform="translate(500 470)">
+      <!-- legs and antennae -->
+      <path d="M -120 -60 L -160 -84 L -178 -66 M -134 15 L -176 15 L -188 34 M -112 80 L -146 104 L -150 124" fill="none"/>
+      <path d="M 120 -60 L 160 -84 L 178 -66 M 134 15 L 176 15 L 188 34 M 112 80 L 146 104 L 150 124" fill="none"/>
+      <path d="M -22 -226 C -28 -248, -36 -264, -46 -274 M 22 -226 C 28 -248, 36 -264, 46 -274" fill="none"/>
+      <circle cx="-50" cy="-282" r="18"/>
+      <circle cx="50" cy="-282" r="18"/>
+      <!-- body, wing line and spots -->
+      <circle cx="0" cy="0" r="150"/>
+      <path d="M 0 -80 L 0 150" fill="none"/>
+      <circle cx="-75" cy="-25" r="32"/>
+      <circle cx="-55" cy="75" r="28"/>
+      <circle cx="75" cy="-25" r="32"/>
+      <circle cx="55" cy="75" r="28"/>
+      <!-- head and face -->
+      <circle cx="0" cy="-150" r="82"/>
+      <ellipse cx="-30" cy="-162" rx="14" ry="19" fill="#000" stroke="none"/>
+      <ellipse cx="30" cy="-162" rx="14" ry="19" fill="#000" stroke="none"/>
+      <circle cx="-26" cy="-169" r="5" stroke="none"/>
+      <circle cx="34" cy="-169" r="5" stroke="none"/>
+      <path d="M -28 -122 Q 0 -100 28 -122" fill="none"/>
+    </g>
+  </g>
+</svg>

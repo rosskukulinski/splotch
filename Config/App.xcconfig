@@ -1,0 +1,12 @@
+// Shared build settings for the Splotch app target.
+//
+// Put your own values in Config/Local.xcconfig (gitignored; copy the .example).
+// `ota publish` also reads DEVELOPMENT_TEAM from there.
+
+BUNDLE_ID_PREFIX = com.example
+DEVELOPMENT_TEAM =
+// Host of your ota install server, e.g. ota.example.com. Settings shows a
+// "Get the latest version" link to https://<host>/splotch when this is set.
+SPLOTCH_OTA_HOST =
+
+#include? "Local.xcconfig"

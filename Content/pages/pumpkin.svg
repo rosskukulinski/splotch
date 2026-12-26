@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <!-- Happy Pumpkin (easy). Five lobes, outermost first, so each one tucks behind the
+       next; the stem goes under the middle lobe. The curly vine and leaf veins are
+       open strokes. -->
+  <g fill="#fff" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-20 870 Q500 840 1020 870 L1020 1020 L-20 1020 Z"/>
+    <g transform="translate(95 150) rotate(-25)">
+      <path d="M0 0 L-22 12" fill="none"/>
+      <path d="M0 0 C22 -40 80 -46 112 -16 C84 28 28 34 0 0 Z"/>
+      <path d="M24 -5 L80 -15" fill="none"/>
+    </g>
+    <g transform="translate(905 170) rotate(205)">
+      <path d="M0 0 L-22 12" fill="none"/>
+      <path d="M0 0 C22 -40 80 -46 112 -16 C84 28 28 34 0 0 Z"/>
+      <path d="M24 -5 L80 -15" fill="none"/>
+    </g>
+    <g transform="translate(70 935) rotate(-8)">
+      <path d="M0 0 L-22 12" fill="none"/>
+      <path d="M0 0 C22 -40 80 -46 112 -16 C84 28 28 34 0 0 Z"/>
+      <path d="M24 -5 L80 -15" fill="none"/>
+    </g>
+    <g transform="translate(930 945) rotate(188)">
+      <path d="M0 0 L-22 12" fill="none"/>
+      <path d="M0 0 C22 -40 80 -46 112 -16 C84 28 28 34 0 0 Z"/>
+      <path d="M24 -5 L80 -15" fill="none"/>
+    </g>
+    <path d="M478 318 C442 293 402 303 397 273 C392 243 427 238 434 258 C439 275 417 281 410 268" fill="none"/>
+    <ellipse cx="262" cy="640" rx="165" ry="215"/>
+    <ellipse cx="738" cy="640" rx="165" ry="215"/>
+    <ellipse cx="376" cy="632" rx="195" ry="240"/>
+    <ellipse cx="624" cy="632" rx="195" ry="240"/>
+    <path d="M470 392 L482 300 Q488 270 515 272 L532 276 Q552 282 545 309 L532 392 Z"/>
+    <ellipse cx="500" cy="625" rx="210" ry="260"/>
+    <path d="M540 362 C582 282 672 262 735 295 C695 357 605 387 540 362 Z"/>
+    <path d="M567 353 L705 301" fill="none"/>
+    <ellipse cx="432" cy="585" rx="40" ry="48"/>
+    <ellipse cx="568" cy="585" rx="40" ry="48"/>
+    <circle cx="439" cy="596" r="20" fill="#000" stroke="none"/>
+    <circle cx="575" cy="596" r="20" fill="#000" stroke="none"/>
+    <circle cx="447" cy="586" r="7" stroke="none"/>
+    <circle cx="583" cy="586" r="7" stroke="none"/>
+    <circle cx="360" cy="678" r="28"/>
+    <circle cx="640" cy="678" r="28"/>
+    <path d="M425 698 Q500 790 575 698 Q500 724 425 698 Z"/>
+  </g>
+</svg>

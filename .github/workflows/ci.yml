@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    name: Engine tests + page validation
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+      - name: Test ColoringKit
+        working-directory: Packages/ColoringKit
+        run: swift test
+      - name: Validate pages
+        working-directory: Packages/ColoringKit
+        run: swift run -c release pagetool catalog ../../Content/catalog.json
+
+  app:
+    name: Build iPad app (simulator, unsigned)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build
+        run: |
+          xcodebuild -version
+          xcodebuild build -quiet \
+            -project Splotch.xcodeproj -scheme Splotch \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO

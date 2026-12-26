@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <!-- Fairy-Tale Castle (medium). Keep first, then the battlement wall in front of it,
+       then the two round towers; roofs cover the tower tops. The hill is drawn last
+       so every wall stands on the same ground line. -->
+  <g fill="#fff" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M287 195 A20 20 0 0 1 305 160 A34 34 0 0 1 363 153 A26 26 0 0 1 397 183 A16 16 0 0 1 387 205 L300 205 A10 10 0 0 1 287 195 Z"/>
+    <path d="M713 195 A20 20 0 0 0 695 160 A34 34 0 0 0 637 153 A26 26 0 0 0 603 183 A16 16 0 0 0 613 205 L700 205 A10 10 0 0 0 713 195 Z"/>
+    <path d="M500 130 L500 62" fill="none"/>
+    <path d="M500 58 C528 46 552 72 584 60 L584 102 C552 114 528 88 500 100 Z"/>
+    <rect x="380" y="290" width="240" height="610"/>
+    <path d="M360 300 L500 130 L640 300 Z"/>
+    <path d="M401.2 250 L598.8 250" fill="none"/>
+    <circle cx="500" cy="375" r="36"/>
+    <path d="M270 900 L270 440 L320 440 L320 480 L352 480 L352 440 L402 440 L402 480 L434 480 L434 440 L484 440 L484 480 L516 480 L516 440 L566 440 L566 480 L598 480 L598 440 L648 440 L648 480 L680 480 L680 440 L730 440 L730 900 Z"/>
+    <path d="M318 600 L318 560 A22 22 0 0 1 362 560 L362 600 Z"/>
+    <path d="M638 600 L638 560 A22 22 0 0 1 682 560 L682 600 Z"/>
+    <path d="M402 900 L402 750 A98 98 0 0 1 598 750 L598 900 Z"/>
+    <path d="M430 900 L430 750 A70 70 0 0 1 570 750 L570 900 Z"/>
+    <path d="M435.3 723.2 L409.5 712.5 M450.5 700.5 L430.7 680.7 M473.2 685.3 L462.5 659.5 M500 680 L500 652 M526.8 685.3 L537.5 659.5 M549.5 700.5 L569.3 680.7 M564.7 723.2 L590.5 712.5" fill="none"/>
+    <path d="M402 790 L430 790 M402 830 L430 830 M570 790 L598 790 M570 830 L598 830" fill="none"/>
+    <path d="M477 683.9 L477 900 M523 683.9 L523 900" fill="none"/>
+    <circle cx="545" cy="800" r="8" fill="#000" stroke="none"/>
+    <rect x="290" y="660" width="60" height="30" rx="6"/>
+    <rect x="320" y="760" width="60" height="30" rx="6"/>
+    <rect x="640" y="690" width="60" height="30" rx="6"/>
+    <rect x="610" y="790" width="60" height="30" rx="6"/>
+    <path d="M190 170 L190 98" fill="none"/>
+    <path d="M190 94 C215 82 238 106 264 96 L264 136 C238 146 215 122 190 132 Z"/>
+    <rect x="110" y="360" width="160" height="540"/>
+    <path d="M90 372 L190 170 L290 372 Z"/>
+    <path d="M115.7 320 L264.3 320" fill="none"/>
+    <path d="M168 500 L168 460 A22 22 0 0 1 212 460 L212 500 Z"/>
+    <path d="M168 650 L168 610 A22 22 0 0 1 212 610 L212 650 Z"/>
+    <rect x="128" y="730" width="60" height="30" rx="6"/>
+    <rect x="190" y="800" width="60" height="30" rx="6"/>
+    <path d="M810 170 L810 98" fill="none"/>
+    <path d="M810 94 C835 82 858 106 884 96 L884 136 C858 146 835 122 810 132 Z"/>
+    <rect x="730" y="360" width="160" height="540"/>
+    <path d="M710 372 L810 170 L910 372 Z"/>
+    <path d="M735.7 320 L884.3 320" fill="none"/>
+    <path d="M788 500 L788 460 A22 22 0 0 1 832 460 L832 500 Z"/>
+    <path d="M788 650 L788 610 A22 22 0 0 1 832 610 L832 650 Z"/>
+    <rect x="812" y="730" width="60" height="30" rx="6"/>
+    <rect x="750" y="800" width="60" height="30" rx="6"/>
+    <path d="M-20 880 Q250 850 500 870 T1020 860 L1020 1020 L-20 1020 Z"/>
+    <path d="M430 865.4 L570 874.6 C585 930 650 975 670 1020 L330 1020 C350 975 415 930 430 865.4 Z"/>
+    <path d="M140 872 A25 25 0 0 1 116 904 A30 30 0 0 1 68 904 A25 25 0 0 1 44 872 A25 25 0 0 1 68 840 A30 30 0 0 1 116 840 A25 25 0 0 1 140 872 Z"/>
+    <path d="M956 872 A25 25 0 0 1 932 904 A30 30 0 0 1 884 904 A25 25 0 0 1 860 872 A25 25 0 0 1 884 840 A30 30 0 0 1 932 840 A25 25 0 0 1 956 872 Z"/>
+  </g>
+</svg>

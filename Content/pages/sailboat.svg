@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <!-- Sunny Sailboat (easy). Sky things first, then the sails and the hull; the sea is
+       drawn over the bottom of the hull so the boat floats. Gulls are open strokes. -->
+  <g fill="#fff" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M890 173 L945 219 L873 214 Z"/>
+    <path d="M872 215 L877 287 L831 232 Z"/>
+    <path d="M829 232 L783 287 L788 215 Z"/>
+    <path d="M787 214 L715 219 L770 173 Z"/>
+    <path d="M770 171 L715 125 L787 130 Z"/>
+    <path d="M788 129 L783 57 L829 112 Z"/>
+    <path d="M831 112 L877 57 L872 129 Z"/>
+    <path d="M873 130 L945 125 L890 171 Z"/>
+    <circle cx="830" cy="172" r="70"/>
+    <circle cx="808" cy="160" r="9" fill="#000" stroke="none"/>
+    <circle cx="852" cy="160" r="9" fill="#000" stroke="none"/>
+    <path d="M806 192 Q830 212 854 192" fill="none"/>
+    <path d="M90 250 Q125 215 160 250 Q195 215 230 250" fill="none"/>
+    <path d="M220 150 Q245 125 270 150 Q295 125 320 150" fill="none"/>
+    <path d="M62 458 A34 34 0 0 1 92 398 A50 50 0 0 1 180 388 A38 38 0 0 1 228 452 A20 20 0 0 1 212 472 L80 472 A14 14 0 0 1 62 458 Z"/>
+    <path d="M500 70 L590 95 L500 120 Z"/>
+    <path d="M500 70 L500 615" fill="none"/>
+    <path d="M500 130 Q330 340 215 585 L500 585 Z"/>
+    <path d="M413 245 L500 245 M337 360 L500 360 M270 475 L500 475" fill="none"/>
+    <path d="M500 175 Q650 390 760 585 L500 585 Z"/>
+    <path d="M170 615 L830 615 Q800 750 700 772 L300 772 Q200 750 170 615 Z"/>
+    <circle cx="370" cy="660" r="25"/>
+    <circle cx="500" cy="660" r="25"/>
+    <circle cx="630" cy="660" r="25"/>
+    <path d="M-20 745 Q30 720 80 745 T180 745 T280 745 T380 745 T480 745 T580 745 T680 745 T780 745 T880 745 T980 745 T1080 745 L1080 1020 L-20 1020 Z"/>
+    <path d="M-20 875 Q30 900 80 875 T180 875 T280 875 T380 875 T480 875 T580 875 T680 875 T780 875 T880 875 T980 875 T1080 875" fill="none"/>
+    <path d="M192 940 L140 904 Q156 940 140 976 Z"/>
+    <ellipse cx="255" cy="940" rx="68" ry="37"/>
+    <circle cx="287" cy="930" r="8" fill="#000" stroke="none"/>
+    <path d="M288 957 Q300 961 310 951" fill="none"/>
+    <path d="M770 945 L814 916 Q802 945 814 974 Z"/>
+    <ellipse cx="718" cy="945" rx="56" ry="31"/>
+    <circle cx="692" cy="937" r="7" fill="#000" stroke="none"/>
+    <path d="M692 959 Q682 963 674 955" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <!-- Friendly Fish (easy). Paint order matters: sand, seaweed, then tail and fins,
+       then the white-filled body covers their bases. Open strokes (gill, mouth) are
+       decoration only; they never split a region. -->
+  <g fill="#fff" stroke="#000" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-20 862 Q120 818 260 862 T540 862 T820 862 T1100 862 L1100 1030 L-20 1030 Z"/>
+    <path d="M150 880 C105 770 200 700 158 590 C238 676 206 782 196 880 Z"/>
+    <path d="M846 880 C800 790 896 724 858 640 C930 702 902 806 888 880 Z"/>
+    <circle cx="380" cy="900" r="28"/>
+    <path d="M620 920 Q650 880 680 920 Z"/>
+    <path d="M610 470 L826 326 Q772 470 826 614 Z"/>
+    <path d="M330 368 Q432 186 568 396 Z"/>
+    <path d="M384 588 Q446 712 512 572 Z"/>
+    <path d="M150 470 C230 300 540 290 660 470 C540 650 230 640 150 470 Z"/>
+    <path d="M452 340 Q506 470 452 600" fill="none"/>
+    <path d="M541 367 Q588 470 541 573" fill="none"/>
+    <path d="M318 400 Q356 470 318 540" fill="none"/>
+    <circle cx="246" cy="438" r="40"/>
+    <circle cx="254" cy="448" r="19" fill="#000" stroke="none"/>
+    <circle cx="261" cy="440" r="6" stroke="none"/>
+    <path d="M170 498 Q196 518 224 504" fill="none"/>
+    <circle cx="120" cy="320" r="32"/>
+    <circle cx="92" cy="220" r="22"/>
+    <circle cx="136" cy="146" r="15"/>
+  </g>
+</svg>

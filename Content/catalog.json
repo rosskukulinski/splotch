@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "animals",
+      "title": "Animals",
+      "symbol": "pawprint.fill",
+      "color": "#F4A261",
+      "pages": [
+        {
+          "id": "cat",
+          "title": "Curious Cat",
+          "file": "pages/cat.svg",
+          "difficulty": "easy"
+        },
+        {
+          "id": "puppy",
+          "title": "Happy Puppy",
+          "file": "pages/puppy.svg",
+          "difficulty": "easy"
+        },
+        {
+          "id": "owl",
+          "title": "Night Owl",
+          "file": "pages/owl.svg",
+          "difficulty": "easy"
+        },
+        {
+          "id": "turtle",
+          "title": "Slow Turtle",
+          "file": "pages/turtle.svg",
+          "difficulty": "medium"
+        },
+        {
+          "id": "butterfly",
+          "title": "Butterfly",
+          "file": "pages/butterfly.svg",
+          "difficulty": "easy"
+        },
+        {
+          "id": "ladybug",
+          "title": "Ladybug",
+          "file": "pages/ladybug.svg",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "id": "ocean",
+      "title": "Under the Sea",
+      "symbol": "fish.fill",
+      "color": "#4CC9F0",
+      "pages": [
+        {
+          "id": "fish",
+          "title": "Friendly Fish",
+          "file": "pages/fish.svg",
+          "difficulty": "easy"
+        },
+        {
+          "id": "whale",
+          "title": "Big Blue Whale",
+          "file": "pages/whale.svg",
+          "difficulty": "easy"
+        },
+        {
+          "id": "octopus",
+          "title": "Octopus",
+          "file": "pages/octopus.svg",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "fantasy",
+      "title": "Dinos & Magic",
+      "symbol": "crown.fill",
+      "color": "#B388EB",
+      "pages": [
+        {
+          "id": "dinosaur",
+          "title": "Dinosaur",
+          "file": "pages/dinosaur.svg",
+          "difficulty": "medium"
+        },
+        {
+          "id": "unicorn",
+          "title": "Unicorn",
+          "file": "pages/unicorn.svg",
+          "difficulty": "medium"
+        },
+        {
+          "id": "castle",
+          "title": "Castle",
+          "file": "pages/castle.svg",
+          "difficulty": "medium"
+        },
+        {
+          "id": "robot",
+          "title": "Robot Pal",
+          "file": "pages/robot.svg",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "vehicles",
+      "title": "Things That Go",
+      "symbol": "car.fill",
+      "color": "#FFB703",
+      "pages": [
+        {
+          "id": "rocket",
+          "title": "Rocket Ship",
+          "file": "pages/rocket.svg",
+          "difficulty": "easy"
+        },
+        {
+          "id": "car",
+          "title": "Little Car",
+          "file": "pages/car.svg",
+          "difficulty": "medium"
+        },
+        {
+          "id": "train",
+          "title": "Choo-Choo Train",
+          "file": "pages/train.svg",
+          "difficulty": "detailed"
+        },
+        {
+          "id": "sailboat",
+          "title": "Sailboat",
+          "file": "pages/sailboat.svg",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hot-air-balloon",
+          "title": "Hot Air Balloon",
+          "file": "pages/hot-air-balloon.svg",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "nature",
+      "title": "Sunny Days",
+      "symbol": "sun.max.fill",
+      "color": "#90BE6D",
+      "pages": [
+        {
+          "id": "sun",
+          "title": "Sunny Sun",
+          "file": "pages/sun.svg",
+          "difficulty": "easy"
+        },
+        {
+          "id": "rainbow",
+          "title": "Rainbow",
+          "file": "pages/rainbow.svg",
+          "difficulty": "medium"
+        },
+        {
+          "id": "house",
+          "title": "Cozy House",
+          "file": "pages/house.svg",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "holidays",
+      "title": "Holidays",
+      "symbol": "gift.fill",
+      "color": "#E63946",
+      "pages": [
+        {
+          "id": "snowman",
+          "title": "Snowman",
+          "file": "pages/snowman.svg",
+          "difficulty": "easy"
+        },
+        {
+          "id": "christmas-tree",
+          "title": "Christmas Tree",
+          "file": "pages/christmas-tree.svg",
+          "difficulty": "medium"
+        },
+        {
+          "id": "gingerbread",
+          "title": "Gingerbread Friend",
+          "file": "pages/gingerbread.svg",
+          "difficulty": "easy"
+        },
+        {
+          "id": "pumpkin",
+          "title": "Pumpkin",
+          "file": "pages/pumpkin.svg",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "id": "scenes",
+      "title": "Big Pictures",
+      "symbol": "photo.artframe",
+      "color": "#9B5DE5",
+      "pages": [
+        {
+          "id": "space",
+          "title": "Outer Space",
+          "file": "pages/space.svg",
+          "difficulty": "detailed"
+        }
+      ]
+    }
+  ]
+}

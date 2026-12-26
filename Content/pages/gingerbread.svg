@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <!-- Gingerbread Friend (easy). One continuous cookie outline; the wavy icing lines
+       across the wrists and ankles split off colorable cuffs. Wrapped candies in the
+       corners: wrapper ends first, then the candy body over them. -->
+  <g fill="#fff" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-30 135 140)">
+      <path d="M100 140 L52 108 L52 172 Z"/>
+      <path d="M170 140 L218 108 L218 172 Z"/>
+      <ellipse cx="135" cy="140" rx="48" ry="32"/>
+    </g>
+    <g transform="rotate(30 865 140)">
+      <path d="M830 140 L782 108 L782 172 Z"/>
+      <path d="M900 140 L948 108 L948 172 Z"/>
+      <ellipse cx="865" cy="140" rx="48" ry="32"/>
+    </g>
+    <g transform="rotate(25 140 880)">
+      <path d="M105 880 L57 848 L57 912 Z"/>
+      <path d="M175 880 L223 848 L223 912 Z"/>
+      <ellipse cx="140" cy="880" rx="48" ry="32"/>
+    </g>
+    <g transform="rotate(-25 860 880)">
+      <path d="M825 880 L777 848 L777 912 Z"/>
+      <path d="M895 880 L943 848 L943 912 Z"/>
+      <ellipse cx="860" cy="880" rx="48" ry="32"/>
+    </g>
+    <path d="M562 338.5 Q585 390 640 390 L800 390 A57.5 57.5 0 0 1 800 505 L655 505 Q625 505 625 540 L635 650 L690 850 A67.5 67.5 0 0 1 555 850 L530 735 Q500 690 470 735 L445 850 A67.5 67.5 0 0 1 310 850 L365 650 L375 540 Q375 505 345 505 L200 505 A57.5 57.5 0 0 1 200 390 L360 390 Q415 390 438 338.5 A132 132 0 1 1 562 338.5 Z"/>
+    <path d="M745 390 Q725 409 745 428 T745 466 T745 505" fill="none"/>
+    <path d="M255 390 Q275 409 255 428 T255 466 T255 505" fill="none"/>
+    <path d="M544 800 Q560.5 776 577 800 T610 800 T643 800 T676 800" fill="none"/>
+    <path d="M324 800 Q340.5 776 357 800 T390 800 T423 800 T456 800" fill="none"/>
+    <ellipse cx="452" cy="194" rx="27" ry="33"/>
+    <ellipse cx="548" cy="194" rx="27" ry="33"/>
+    <circle cx="457" cy="203" r="14" fill="#000" stroke="none"/>
+    <circle cx="553" cy="203" r="14" fill="#000" stroke="none"/>
+    <circle cx="462" cy="197" r="5" stroke="none"/>
+    <circle cx="558" cy="197" r="5" stroke="none"/>
+    <circle cx="420" cy="264" r="20"/>
+    <circle cx="580" cy="264" r="20"/>
+    <path d="M462 266 Q500 308 538 266" fill="none"/>
+    <circle cx="500" cy="440" r="26"/>
+    <circle cx="500" cy="530" r="26"/>
+    <circle cx="500" cy="620" r="26"/>
+  </g>
+</svg>

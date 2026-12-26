@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <!-- Happy Snowman (easy). Snowflakes and stick arms are open strokes (decoration).
+       Bottom, middle and head snowballs overlap back to front; the scarf tail goes
+       under the scarf band; the snowy ground is drawn last. -->
+  <g fill="#fff" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M130 80 L130 200 M182 110 L78 170 M182 170 L78 110 M130 176 L143 188 M130 176 L117 188 M99 158 L95 176 M99 158 L82 152 M99 122 L82 128 M99 122 L95 104 M130 104 L117 92 M130 104 L143 92 M161 122 L165 104 M161 122 L178 128 M161 158 L178 152 M161 158 L165 176" fill="none"/>
+    <path d="M870 82 L870 198 M920 111 L820 169 M920 169 L820 111 M870 175 L883 186 M870 175 L857 186 M840 157 L836 174 M840 157 L823 152 M840 123 L823 128 M840 123 L836 106 M870 105 L857 94 M870 105 L883 94 M900 123 L904 106 M900 123 L917 128 M900 157 L917 152 M900 157 L904 174" fill="none"/>
+    <path d="M105 422 L105 518 M147 446 L63 494 M147 494 L63 446 M105 499 L116 508 M105 499 L94 508 M80 484 L77 498 M80 484 L66 480 M80 456 L66 460 M80 456 L77 442 M105 441 L94 432 M105 441 L116 432 M130 456 L133 442 M130 456 L144 460 M130 484 L144 480 M130 484 L133 498" fill="none"/>
+    <path d="M895 422 L895 518 M937 446 L853 494 M937 494 L853 446 M895 499 L906 508 M895 499 L884 508 M870 484 L867 498 M870 484 L856 480 M870 456 L856 460 M870 456 L867 442 M895 441 L884 432 M895 441 L906 432 M920 456 L923 442 M920 456 L934 460 M920 484 L934 480 M920 484 L923 498" fill="none"/>
+    <rect x="130" y="800" width="40" height="90"/>
+    <path d="M70 815 L150 705 L230 815 Z"/>
+    <path d="M86 745 L150 650 L214 745 Z"/>
+    <path d="M102 680 L150 602 L198 680 Z"/>
+    <rect x="830" y="785" width="40" height="90"/>
+    <path d="M770 800 L850 690 L930 800 Z"/>
+    <path d="M786 730 L850 635 L914 730 Z"/>
+    <path d="M802 665 L850 587 L898 665 Z"/>
+    <path d="M374 455 L230 370 M262 389 L245 338 M262 389 L205 398" fill="none"/>
+    <path d="M626 455 L770 370 M738 389 L755 338 M738 389 L795 398" fill="none"/>
+    <circle cx="500" cy="740" r="170"/>
+    <circle cx="500" cy="485" r="135"/>
+    <circle cx="500" cy="265" r="100"/>
+    <circle cx="500" cy="458" r="19"/>
+    <circle cx="500" cy="510" r="19"/>
+    <circle cx="500" cy="562" r="19"/>
+    <path d="M545 385 L598 382 L612 505 L601 525 L590 507 L579 527 L568 509 L560 512 Z"/>
+    <path d="M551.5 440 L604.6 440" fill="none"/>
+    <path d="M400 352 Q500 392 600 352 L604 392 Q500 432 396 392 Z"/>
+    <ellipse cx="460" cy="236" rx="16" ry="21" fill="#000" stroke="none"/>
+    <ellipse cx="540" cy="236" rx="16" ry="21" fill="#000" stroke="none"/>
+    <circle cx="466" cy="228" r="6" stroke="none"/>
+    <circle cx="546" cy="228" r="6" stroke="none"/>
+    <path d="M500 268 L590 285 L500 302 Z"/>
+    <circle cx="453" cy="321" r="8" fill="#000" stroke="none"/>
+    <circle cx="477" cy="332" r="8" fill="#000" stroke="none"/>
+    <circle cx="500" cy="336" r="8" fill="#000" stroke="none"/>
+    <circle cx="523" cy="332" r="8" fill="#000" stroke="none"/>
+    <circle cx="547" cy="321" r="8" fill="#000" stroke="none"/>
+    <g transform="rotate(-8 500 180)">
+      <rect x="420" y="55" width="160" height="120"/>
+      <rect x="420" y="125" width="160" height="40"/>
+      <rect x="375" y="160" width="250" height="38" rx="18"/>
+    </g>
+    <path d="M-20 880 Q160 840 340 875 T700 868 T1020 860 L1020 1020 L-20 1020 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <!-- Curious Cat (easy). Back to front: yarn, tail, body, haunches, legs, collar, ears, head, face. -->
+  <g fill="#fff" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <!-- ball of yarn and its loose strand -->
+    <circle cx="160" cy="815" r="85"/>
+    <path d="M 90 775 C 140 800, 180 845, 200 885" fill="none"/>
+    <path d="M 120 745 C 185 765, 222 800, 236 843" fill="none"/>
+    <path d="M 80 838 C 130 815, 190 795, 238 790" fill="none"/>
+    <path d="M 182 897 C 220 945, 320 948, 400 932 C 430 926, 442 946, 420 952" fill="none"/>
+    <!-- curly tail -->
+    <path d="M 678 872 C 690 872, 725 879, 750 874 C 774 870, 805 861, 826 845 C 847 829, 864 802, 875 779 C 885 755, 887 727, 887 701 C 887 676, 882 650, 874 627 C 867 605, 851 585, 842 567 C 833 548, 823 532, 820 516 C 817 501, 817 484, 822 472 C 827 461, 838 450, 848 447 C 858 445, 873 449, 880 456 C 888 462, 896 477, 893 488 C 890 499, 867 516, 862 522 A 29 29 0 0 0 908 558 C 915 548, 950 521, 952 497 C 954 472, 941 429, 921 411 C 902 393, 860 382, 834 387 C 808 392, 779 420, 766 443 C 752 466, 753 501, 756 526 C 759 551, 773 574, 782 595 C 791 615, 804 631, 810 649 C 817 667, 819 684, 819 701 C 819 719, 816 737, 810 751 C 804 766, 795 779, 783 787 C 771 796, 756 801, 739 802 C 722 804, 691 799, 682 798 Z"/>
+    <!-- back feet, tucked under the body -->
+    <ellipse cx="286" cy="880" rx="70" ry="30"/>
+    <ellipse cx="714" cy="880" rx="70" ry="30"/>
+    <path d="M 238 903 L 241 886 M 262 909 L 264 891 M 762 903 L 759 886 M 738 909 L 736 891" fill="none"/>
+    <!-- body -->
+    <path d="M 405 440 C 330 500, 280 650, 282 770 C 284 860, 330 892, 400 892 L 600 892 C 670 892, 716 860, 718 770 C 720 650, 670 500, 595 440 Z"/>
+    <!-- haunch lines -->
+    <path d="M 290 690 C 380 680, 440 740, 455 860" fill="none"/>
+    <path d="M 710 690 C 620 680, 560 740, 545 860" fill="none"/>
+    <!-- front legs (open tops, so they grow out of the chest) -->
+    <path d="M 432 612 L 432 866 Q 432 900 466 900 Q 500 900 500 866 L 500 640"/>
+    <path d="M 568 612 L 568 866 Q 568 900 534 900 Q 500 900 500 866"/>
+    <path d="M 454 900 L 454 878 M 478 900 L 478 878 M 522 900 L 522 878 M 546 900 L 546 878" fill="none"/>
+    <!-- collar and bell -->
+    <path d="M 372 440 Q 500 540 628 440 L 630 482 Q 500 585 370 482 Z"/>
+    <circle cx="500" cy="572" r="30"/>
+    <path d="M 474 566 L 526 566" fill="none"/>
+    <!-- ears -->
+    <g>
+      <path d="M 318 290 C 305 210, 310 140, 335 92 C 390 110, 440 145, 470 185 Z"/>
+      <path d="M 345 262 C 340 205, 342 165, 352 132 C 388 148, 415 170, 438 200 Z"/>
+    </g>
+    <g transform="translate(1000 0) scale(-1 1)">
+      <path d="M 318 290 C 305 210, 310 140, 335 92 C 390 110, 440 145, 470 185 Z"/>
+      <path d="M 345 262 C 340 205, 342 165, 352 132 C 388 148, 415 170, 438 200 Z"/>
+    </g>
+    <!-- head -->
+    <ellipse cx="500" cy="320" rx="200" ry="165"/>
+    <!-- forehead stripes -->
+    <path d="M 468 172 L 472 214 M 500 165 L 500 214 M 532 172 L 528 214" fill="none"/>
+    <!-- eyes -->
+    <ellipse cx="420" cy="318" rx="44" ry="54"/>
+    <ellipse cx="580" cy="318" rx="44" ry="54"/>
+    <circle cx="424" cy="332" r="31" fill="#000" stroke="none"/>
+    <circle cx="584" cy="332" r="31" fill="#000" stroke="none"/>
+    <circle cx="436" cy="319" r="11" stroke="none"/>
+    <circle cx="596" cy="319" r="11" stroke="none"/>
+    <!-- nose, mouth, whiskers -->
+    <path d="M 474 380 Q 500 370 526 380 Q 520 402 500 410 Q 480 402 474 380 Z"/>
+    <path d="M 500 410 L 500 422 M 462 420 Q 482 446 500 422 Q 518 446 538 420" fill="none"/>
+    <path d="M 385 382 L 262 356 M 388 404 L 255 404 M 385 426 L 265 452" fill="none"/>
+    <path d="M 615 382 L 738 356 M 612 404 L 745 404 M 615 426 L 735 452" fill="none"/>
+  </g>
+</svg>

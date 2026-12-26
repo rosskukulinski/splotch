@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <!-- Sleepy-Time Owl (easy). Back to front: moon and stars, tail, tufts, body, wings,
+       belly, face, then the branch over the body's base and the feet over the branch. -->
+  <g fill="#fff" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <!-- moon and stars -->
+    <path d="M 175 92 A 85 85 0 1 0 248 218 A 70 70 0 0 1 175 92 Z"/>
+    <path d="M 0 -48 L 14 -16 L 46 -14 L 22 8 L 29 40 L 0 23 L -29 40 L -22 8 L -46 -14 L -14 -16 Z" transform="translate(842 150)"/>
+    <path d="M 0 -48 L 14 -16 L 46 -14 L 22 8 L 29 40 L 0 23 L -29 40 L -22 8 L -46 -14 L -14 -16 Z" transform="translate(728 92) scale(0.75)" stroke-width="16"/>
+    <!-- tail feathers -->
+    <rect x="440" y="700" width="120" height="172" rx="34"/>
+    <path d="M 480 760 L 480 868 M 520 760 L 520 868" fill="none"/>
+    <!-- ear tufts -->
+    <path d="M 340 330 C 322 262, 312 205, 298 150 C 360 172, 420 205, 446 256 Z"/>
+    <path d="M 660 330 C 678 262, 688 205, 702 150 C 640 172, 580 205, 554 256 Z"/>
+    <!-- body -->
+    <path d="M 500 210 C 650 210, 720 320, 720 480 C 720 700, 650 795, 500 795 C 350 795, 280 700, 280 480 C 280 320, 350 210, 500 210 Z"/>
+    <!-- wings -->
+    <path d="M 336 448 C 262 476, 222 580, 246 680 C 258 730, 300 770, 336 770 C 356 690, 366 560, 336 448 Z"/>
+    <path d="M 664 448 C 738 476, 778 580, 754 680 C 742 730, 700 770, 664 770 C 644 690, 634 560, 664 448 Z"/>
+    <!-- belly with feather scallops -->
+    <ellipse cx="500" cy="640" rx="112" ry="108"/>
+    <path d="M 430 592 Q 448 630 466 592 M 482 592 Q 500 630 518 592 M 534 592 Q 552 630 570 592 M 456 648 Q 474 686 492 648 M 508 648 Q 526 686 544 648" fill="none"/>
+    <!-- face -->
+    <path d="M 500 300 C 440 236, 322 258, 322 370 C 322 462, 420 504, 500 470 C 580 504, 678 462, 678 370 C 678 258, 560 236, 500 300 Z"/>
+    <circle cx="424" cy="378" r="58"/>
+    <circle cx="576" cy="378" r="58"/>
+    <circle cx="432" cy="388" r="32" fill="#000" stroke="none"/>
+    <circle cx="584" cy="388" r="32" fill="#000" stroke="none"/>
+    <circle cx="444" cy="374" r="11" stroke="none"/>
+    <circle cx="596" cy="374" r="11" stroke="none"/>
+    <path d="M 476 420 L 524 420 L 500 466 Z"/>
+    <!-- branch, twig and leaves -->
+    <path d="M 180 806 C 140 836, 118 884, 128 934 C 176 910, 202 862, 180 806 Z"/>
+    <path d="M 178 820 L 140 912" fill="none"/>
+    <path d="M 330 810 C 330 850, 350 890, 392 914 C 406 868, 384 830, 330 810 Z"/>
+    <path d="M 338 822 L 386 902" fill="none"/>
+    <path d="M -20 742 C 200 722, 640 752, 905 724 C 945 732, 950 800, 905 808 C 640 830, 200 806, -20 822 Z"/>
+    <path d="M 780 730 C 800 690, 830 660, 872 640" fill="none"/>
+    <path d="M 862 646 C 870 600, 900 570, 945 560 C 945 610, 912 640, 862 646 Z"/>
+    <path d="M 812 688 C 780 655, 770 615, 786 575 C 818 605, 828 650, 812 688 Z"/>
+    <path d="M 650 786 L 712 782 M 222 778 L 284 772" fill="none"/>
+    <!-- feet -->
+    <rect x="400" y="712" width="80" height="62" rx="24"/>
+    <rect x="520" y="712" width="80" height="62" rx="24"/>
+    <path d="M 427 774 L 427 752 M 453 774 L 453 752 M 547 774 L 547 752 M 573 774 L 573 752" fill="none"/>
+  </g>
+</svg>
