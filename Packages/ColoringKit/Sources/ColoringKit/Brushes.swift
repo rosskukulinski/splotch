@@ -198,9 +198,20 @@ public struct GrainTexture: Sendable {
         case .none:
             return []
         case .heavy:
-            return (0..<256).map { g in UInt8(g < 64 ? 46 : Swift.min(255, 46 + (g - 64) * 2)) }
+            // Paper "valleys" (low grain) keep ~18% coverage; peaks take full color.
+            var table = [UInt8](repeating: 0, count: 256)
+            for g in 0..<256 {
+                let level: Int = g < 64 ? 46 : Swift.min(255, 46 + (g - 64) * 2)
+                table[g] = UInt8(level)
+            }
+            return table
         case .light:
-            return (0..<256).map { g in UInt8(Swift.min(255, 150 + g / 2)) }
+            var table = [UInt8](repeating: 0, count: 256)
+            for g in 0..<256 {
+                let level: Int = Swift.min(255, 150 + g / 2)
+                table[g] = UInt8(level)
+            }
+            return table
         }
     }
 }
