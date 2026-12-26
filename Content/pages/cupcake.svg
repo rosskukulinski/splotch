@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <!-- Yummy Cupcake (easy). Back to front: plate, wrapper, frosting tiers (bottom up),
+       sprinkles, cherry stem and leaf, cherry. -->
+  <g fill="#fff" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <!-- plate -->
+    <ellipse cx="500" cy="905" rx="330" ry="58"/>
+    <!-- wrapper with pleats -->
+    <path d="M 245 610 L 755 610 L 690 885 Q 685 905 665 905 L 335 905 Q 315 905 310 885 Z"/>
+    <path d="M 330 610 L 377 905 M 415 610 L 438 905 M 500 610 L 500 905 M 585 610 L 562 905 M 670 610 L 623 905" fill="none"/>
+    <!-- frosting: bottom tier with drips, then middle and top tiers -->
+    <path d="M 212 598 C 190 540, 240 482, 330 480 L 670 480 C 760 482, 810 540, 788 598 C 778 642, 728 662, 690 640 C 662 676, 606 676, 580 646 C 552 678, 476 678, 450 646 C 424 676, 362 676, 330 640 C 290 664, 222 644, 212 598 Z"/>
+    <path d="M 290 520 C 248 496, 258 412, 340 398 L 660 398 C 742 412, 752 496, 710 520 C 640 552, 360 552, 290 520 Z"/>
+    <path d="M 372 422 C 336 400, 346 318, 420 308 L 580 308 C 654 318, 664 400, 628 422 C 572 448, 428 448, 372 422 Z"/>
+    <!-- sprinkles -->
+    <rect x="268" y="575" width="64" height="30" rx="15" transform="rotate(25 300 590)"/>
+    <rect x="388" y="595" width="64" height="30" rx="15" transform="rotate(-30 420 610)"/>
+    <rect x="553" y="597" width="64" height="30" rx="15" transform="rotate(35 585 612)"/>
+    <rect x="673" y="570" width="64" height="30" rx="15" transform="rotate(-20 705 585)"/>
+    <rect x="333" y="463" width="64" height="30" rx="15" transform="rotate(-35 365 478)"/>
+    <rect x="473" y="477" width="64" height="30" rx="15" transform="rotate(10 505 492)"/>
+    <rect x="608" y="455" width="64" height="30" rx="15" transform="rotate(40 640 470)"/>
+    <rect x="398" y="360" width="64" height="30" rx="15" transform="rotate(30 430 375)"/>
+    <rect x="553" y="365" width="64" height="30" rx="15" transform="rotate(-35 585 380)"/>
+    <!-- cherry -->
+    <path d="M 512 214 C 520 180, 540 150, 572 126" fill="none"/>
+    <path d="M 562 134 C 590 96, 650 92, 676 112 C 650 146, 596 156, 562 134 Z"/>
+    <circle cx="500" cy="262" r="56"/>
+    <path d="M 468 240 Q 476 222 494 218" fill="none"/>
+  </g>
+</svg>

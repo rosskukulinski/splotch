@@ -8,7 +8,7 @@ subscriptions, no accounts, no network.
   <img src="docs/images/canvas.png" width="49%" alt="Coloring the cat page with fills and crayon">
 </p>
 
-- **26 hand-made coloring pages** across animals, the ocean, dinosaurs and
+- **30 hand-made coloring pages** across animals, the ocean, dinosaurs and
   magic, vehicles, sunny days, treats, holidays and big scenes.
 - **Magic pages** that are new every time: mandalas, stained glass, bubbles,
   and a page made from your kid's name.

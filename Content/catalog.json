@@ -11,37 +11,74 @@
           "id": "cat",
           "title": "Curious Cat",
           "file": "pages/cat.svg",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "tags": [
+            "cat",
+            "kitten",
+            "pets",
+            "yarn"
+          ]
         },
         {
           "id": "puppy",
           "title": "Happy Puppy",
           "file": "pages/puppy.svg",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "tags": [
+            "dog",
+            "puppy",
+            "pets",
+            "bone"
+          ]
         },
         {
           "id": "owl",
           "title": "Night Owl",
           "file": "pages/owl.svg",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "tags": [
+            "owl",
+            "bird",
+            "night",
+            "moon",
+            "stars"
+          ]
         },
         {
           "id": "turtle",
-          "title": "Slow Turtle",
+          "title": "Terrific Turtle",
           "file": "pages/turtle.svg",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "tags": [
+            "turtle",
+            "reptile",
+            "flowers",
+            "sunny day"
+          ]
         },
         {
           "id": "butterfly",
-          "title": "Butterfly",
+          "title": "Beautiful Butterfly",
           "file": "pages/butterfly.svg",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "tags": [
+            "butterfly",
+            "bug",
+            "insect",
+            "wings"
+          ]
         },
         {
           "id": "ladybug",
-          "title": "Ladybug",
+          "title": "Little Ladybug",
           "file": "pages/ladybug.svg",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "tags": [
+            "ladybug",
+            "bug",
+            "insect",
+            "leaf"
+          ]
         }
       ]
     },
@@ -53,21 +90,33 @@
       "pages": [
         {
           "id": "fish",
-          "title": "Friendly Fish",
+          "title": "Bubbly Fish",
           "file": "pages/fish.svg",
           "difficulty": "easy"
         },
         {
           "id": "whale",
-          "title": "Big Blue Whale",
+          "title": "Splashy Whale",
           "file": "pages/whale.svg",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "tags": [
+            "whale",
+            "ocean",
+            "sea",
+            "waves"
+          ]
         },
         {
           "id": "octopus",
-          "title": "Octopus",
+          "title": "Wiggly Octopus",
           "file": "pages/octopus.svg",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "tags": [
+            "octopus",
+            "ocean",
+            "sea",
+            "bubbles"
+          ]
         }
       ]
     },
@@ -79,27 +128,51 @@
       "pages": [
         {
           "id": "dinosaur",
-          "title": "Dinosaur",
+          "title": "Friendly Dinosaur",
           "file": "pages/dinosaur.svg",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "tags": [
+            "dinosaur",
+            "volcano",
+            "palm tree",
+            "prehistoric"
+          ]
         },
         {
           "id": "unicorn",
-          "title": "Unicorn",
+          "title": "Magic Unicorn",
           "file": "pages/unicorn.svg",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "tags": [
+            "unicorn",
+            "rainbow",
+            "horse",
+            "magic",
+            "stars"
+          ]
         },
         {
           "id": "castle",
-          "title": "Castle",
+          "title": "Fairy-Tale Castle",
           "file": "pages/castle.svg",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "tags": [
+            "castle",
+            "towers",
+            "flags",
+            "fairy tale"
+          ]
         },
         {
           "id": "robot",
           "title": "Robot Pal",
           "file": "pages/robot.svg",
-          "difficulty": "medium"
+          "difficulty": "easy",
+          "tags": [
+            "robot",
+            "machine",
+            "heart"
+          ]
         }
       ]
     },
@@ -111,33 +184,64 @@
       "pages": [
         {
           "id": "rocket",
-          "title": "Rocket Ship",
+          "title": "Zoom Rocket",
           "file": "pages/rocket.svg",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "tags": [
+            "rocket",
+            "space",
+            "stars",
+            "clouds"
+          ]
         },
         {
           "id": "car",
           "title": "Little Car",
           "file": "pages/car.svg",
-          "difficulty": "medium"
+          "difficulty": "easy",
+          "tags": [
+            "car",
+            "road",
+            "sun",
+            "clouds"
+          ]
         },
         {
           "id": "train",
           "title": "Choo-Choo Train",
           "file": "pages/train.svg",
-          "difficulty": "detailed"
+          "difficulty": "medium",
+          "tags": [
+            "train",
+            "steam engine",
+            "railroad",
+            "hills"
+          ]
         },
         {
           "id": "sailboat",
-          "title": "Sailboat",
+          "title": "Sunny Sailboat",
           "file": "pages/sailboat.svg",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "tags": [
+            "boat",
+            "sailboat",
+            "sea",
+            "sun",
+            "fish"
+          ]
         },
         {
           "id": "hot-air-balloon",
-          "title": "Hot Air Balloon",
+          "title": "Balloon Ride",
           "file": "pages/hot-air-balloon.svg",
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "tags": [
+            "hot air balloon",
+            "sky",
+            "clouds",
+            "birds"
+          ]
         }
       ]
     },
@@ -149,21 +253,81 @@
       "pages": [
         {
           "id": "sun",
-          "title": "Sunny Sun",
+          "title": "Sunshine",
           "file": "pages/sun.svg",
           "difficulty": "easy"
         },
         {
           "id": "rainbow",
-          "title": "Rainbow",
+          "title": "Rainbow Day",
           "file": "pages/rainbow.svg",
-          "difficulty": "medium"
+          "difficulty": "easy",
+          "tags": [
+            "rainbow",
+            "weather",
+            "clouds",
+            "sun",
+            "flowers"
+          ]
+        },
+        {
+          "id": "flower-pot",
+          "title": "Pretty Flower Pot",
+          "file": "pages/flower-pot.svg",
+          "difficulty": "easy",
+          "tags": [
+            "flowers",
+            "tulip",
+            "daisy",
+            "plant",
+            "garden"
+          ]
         },
         {
           "id": "house",
           "title": "Cozy House",
           "file": "pages/house.svg",
-          "difficulty": "medium"
+          "difficulty": "easy",
+          "tags": [
+            "house",
+            "home",
+            "tree",
+            "flowers",
+            "sun"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Yummy Treats",
+      "symbol": "birthday.cake.fill",
+      "color": "#F15BB5",
+      "pages": [
+        {
+          "id": "cupcake",
+          "title": "Yummy Cupcake",
+          "file": "pages/cupcake.svg",
+          "difficulty": "easy",
+          "tags": [
+            "cupcake",
+            "dessert",
+            "sprinkles",
+            "cherry",
+            "party"
+          ]
+        },
+        {
+          "id": "ice-cream",
+          "title": "Ice Cream Treat",
+          "file": "pages/ice-cream.svg",
+          "difficulty": "easy",
+          "tags": [
+            "ice cream",
+            "dessert",
+            "cone",
+            "summer"
+          ]
         }
       ]
     },
@@ -175,27 +339,51 @@
       "pages": [
         {
           "id": "snowman",
-          "title": "Snowman",
+          "title": "Happy Snowman",
           "file": "pages/snowman.svg",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "tags": [
+            "snowman",
+            "winter",
+            "snow",
+            "christmas"
+          ]
         },
         {
           "id": "christmas-tree",
           "title": "Christmas Tree",
           "file": "pages/christmas-tree.svg",
-          "difficulty": "medium"
+          "difficulty": "easy",
+          "tags": [
+            "christmas",
+            "tree",
+            "presents",
+            "winter"
+          ]
         },
         {
           "id": "gingerbread",
           "title": "Gingerbread Friend",
           "file": "pages/gingerbread.svg",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "tags": [
+            "gingerbread",
+            "cookie",
+            "candy",
+            "christmas"
+          ]
         },
         {
           "id": "pumpkin",
-          "title": "Pumpkin",
+          "title": "Smiley Pumpkin",
           "file": "pages/pumpkin.svg",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "tags": [
+            "pumpkin",
+            "halloween",
+            "autumn",
+            "leaves"
+          ]
         }
       ]
     },
@@ -206,10 +394,34 @@
       "color": "#9B5DE5",
       "pages": [
         {
+          "id": "underwater",
+          "title": "Ocean Friends",
+          "file": "pages/underwater.svg",
+          "difficulty": "detailed",
+          "tags": [
+            "ocean",
+            "sea",
+            "fish",
+            "crab",
+            "jellyfish",
+            "seahorse",
+            "coral"
+          ]
+        },
+        {
           "id": "space",
-          "title": "Outer Space",
+          "title": "Space Adventure",
           "file": "pages/space.svg",
-          "difficulty": "detailed"
+          "difficulty": "detailed",
+          "tags": [
+            "space",
+            "astronaut",
+            "rocket",
+            "planets",
+            "moon",
+            "stars",
+            "comet"
+          ]
         }
       ]
     }
