@@ -485,7 +485,7 @@ enum PathData {
                 let largeArc = try scanner.flag(), sweep = try scanner.flag()
                 let p = try point()
                 ensureMove()
-                addArc(to: path, from: base, to: p, rx: rx, ry: ry, rotationDegrees: rotation, largeArc: largeArc, sweep: sweep)
+                try addArc(to: path, from: base, to: p, rx: rx, ry: ry, rotationDegrees: rotation, largeArc: largeArc, sweep: sweep)
                 current = p
                 lastControl = nil
             case UInt8(ascii: "Z"):
@@ -507,7 +507,8 @@ enum PathData {
     }
 
     /// Elliptical arc via endpoint → center parameterization (SVG 1.1 implementation
-    /// notes F.6.5), approximated with one cubic Bézier per ≤90° slice.
+    /// notes F.6.5), approximated with one cubic Bézier per ≤90° slice. Throws if the
+    /// numbers are too extreme for the arc to have a finite center and sweep.
     static func addArc(
         to path: CGMutablePath,
         from start: CGPoint,
@@ -517,7 +518,7 @@ enum PathData {
         rotationDegrees: CGFloat,
         largeArc: Bool,
         sweep: Bool
-    ) {
+    ) throws {
         if start == end { return }
         var rx = abs(rawRX), ry = abs(rawRY)
         if rx == 0 || ry == 0 {
@@ -553,6 +554,12 @@ enum PathData {
         var delta = angle((x1p - cxp) / rx, (y1p - cyp) / ry, (-x1p - cxp) / rx, (-y1p - cyp) / ry)
         if !sweep, delta > 0 { delta -= 2 * .pi }
         if sweep, delta < 0 { delta += 2 * .pi }
+
+        // Checked here rather than on the inputs: 1e200 is finite, but its square isn't.
+        let geometry: [CGFloat] = [rx, ry, cx, cy, theta1, delta]
+        guard geometry.allSatisfy(\.isFinite) else {
+            throw SVGError.pathData("arc from (\(start.x), \(start.y)) to (\(end.x), \(end.y)) is out of range")
+        }
 
         let segments = Swift.max(1, Int((abs(delta) / (.pi / 2) - 0.000_001).rounded(.up)))
         let step = delta / CGFloat(segments)
