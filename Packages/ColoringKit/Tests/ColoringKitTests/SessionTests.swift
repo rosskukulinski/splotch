@@ -225,6 +225,28 @@ struct SessionTests {
         #expect(differences(live, committed, tolerance: stayInLines ? 0 : 1) == 0)
     }
 
+    /// The region mask is the third factor both copies apply. A stroke from inside the square can't check
+    /// it: that mask is solid across almost its whole bounding box, which both copies clip to anyway.
+    /// Outside the square, the box is the whole page and only the mask keeps paint out of the square.
+    @Test(arguments: BrushKind.allCases)
+    func liveStrokeMatchesCommittedStrokeAcrossAMaskedHole(_ kind: BrushKind) throws {
+        let session = paintedSession()
+        let page = PixelRect.square(session.size)
+        let before = pixels(try #require(session.composeTile(page)))
+        // From the paper left of the square, over the ink band and the square's left edge, to well inside it.
+        session.beginStroke(at: StrokePoint(x: 12, y: 60), brush: testBrush(kind), stayInLines: true)
+        session.continueStroke([StrokePoint(x: 48, y: 70), StrokePoint(x: 84, y: 80), StrokePoint(x: 120, y: 90)])
+        let live = pixels(try #require(session.composeTile(page)))
+        session.endStroke()
+        let committed = pixels(try #require(session.composeTile(page)))
+
+        // Only the part left of the square shows, and the eraser shows only on the ink band.
+        #expect(differences(before, live) > 300)
+        // The tail is inside the square, so it is masked out and the whole page is compared.
+        // The ink band's edges may round one step differently, as above.
+        #expect(differences(live, committed, tolerance: 1) == 0)
+    }
+
     @Test(arguments: BrushKind.allCases)
     func undoAndRedoAreExactForEveryBrush(_ kind: BrushKind) throws {
         let session = paintedSession()
