@@ -8,9 +8,16 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request cancels that PR's outdated run. Every other run gets
+# a group of its own: in a shared group GitHub would still drop a queued run on
+# main when a newer one arrives, even with cancel-in-progress off.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   engine:
-    name: Engine tests + page validation
+    name: Engine tests
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v5
@@ -21,6 +28,13 @@ jobs:
       - name: Test ColoringKit
         working-directory: Packages/ColoringKit
         run: swift test
+
+  # Separate from the engine tests so a broken page is reported even when they fail.
+  pages:
+    name: Page validation
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
       - name: Validate pages
         working-directory: Packages/ColoringKit
         run: swift run -c release pagetool catalog ../../Content/catalog.json
