@@ -16,112 +16,42 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # TEMPORARY: SwiftPM .build cache experiment for #7, removed in a later commit.
-  # none = no cache; changed = cache from older sources, saves a new one;
-  # exact = cache of these very sources (filled by seed), nothing to compile.
-  none:
-    name: ${{ matrix.kind }} none ${{ matrix.rep }}
+  engine:
+    name: Engine tests
     runs-on: macos-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        kind: [engine, pages]
-        rep: [1, 2, 3]
     steps:
       - uses: actions/checkout@v5
-      - name: Test ColoringKit
-        if: matrix.kind == 'engine'
-        working-directory: Packages/ColoringKit
-        run: swift test
-      - name: Validate pages
-        if: matrix.kind == 'pages'
-        working-directory: Packages/ColoringKit
-        run: swift run -c release pagetool catalog ../../Content/catalog.json
-
-  changed:
-    name: ${{ matrix.kind }} changed ${{ matrix.rep }}
-    runs-on: macos-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        kind: [engine, pages]
-        rep: [1, 2, 3]
-    steps:
-      - uses: actions/checkout@v5
-      - name: Restore .build
-        uses: actions/cache@v6
-        with:
-          path: Packages/ColoringKit/.build
-          key: exp7-${{ matrix.kind }}-checkout-${{ github.run_id }}-${{ matrix.rep }}
-          restore-keys: exp7-${{ matrix.kind }}-checkout-3b7d09cd
-      - name: Test ColoringKit
-        if: matrix.kind == 'engine'
-        working-directory: Packages/ColoringKit
-        run: swift test
-      - name: Validate pages
-        if: matrix.kind == 'pages'
-        working-directory: Packages/ColoringKit
-        run: swift run -c release pagetool catalog ../../Content/catalog.json
-
-  seed:
-    name: ${{ matrix.kind }} seed
-    runs-on: macos-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        kind: [engine, pages]
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-      - name: Set mtimes from git history
+      - name: Toolchain
         run: |
-          git ls-files Packages Content | while IFS= read -r f; do
-            touch -t "$(date -r "$(git log -1 --format=%ct -- "$f")" +%Y%m%d%H%M.%S)" "$f"
-          done
-      - name: Restore .build
-        uses: actions/cache@v6
-        with:
-          path: Packages/ColoringKit/.build
-          key: exp7b-${{ matrix.kind }}-${{ hashFiles('Packages/ColoringKit/**') }}
+          xcodebuild -version
+          swift --version
       - name: Test ColoringKit
-        if: matrix.kind == 'engine'
         working-directory: Packages/ColoringKit
         run: swift test
+
+  # Separate from the engine tests so a broken page is reported even when they fail.
+  pages:
+    name: Page validation
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
       - name: Validate pages
-        if: matrix.kind == 'pages'
         working-directory: Packages/ColoringKit
         run: swift run -c release pagetool catalog ../../Content/catalog.json
 
-  exact:
-    name: ${{ matrix.kind }} exact ${{ matrix.rep }}
-    needs: seed
+  app:
+    name: Build iPad app (simulator, unsigned)
     runs-on: macos-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        kind: [engine, pages]
-        rep: [1, 2, 3]
     steps:
       - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-      - name: Set mtimes from git history
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build
         run: |
-          git ls-files Packages Content | while IFS= read -r f; do
-            touch -t "$(date -r "$(git log -1 --format=%ct -- "$f")" +%Y%m%d%H%M.%S)" "$f"
-          done
-      - name: Restore .build
-        uses: actions/cache@v6
-        with:
-          path: Packages/ColoringKit/.build
-          key: exp7b-${{ matrix.kind }}-${{ hashFiles('Packages/ColoringKit/**') }}
-          fail-on-cache-miss: true
-      - name: Test ColoringKit
-        if: matrix.kind == 'engine'
-        working-directory: Packages/ColoringKit
-        run: swift test
-      - name: Validate pages
-        if: matrix.kind == 'pages'
-        working-directory: Packages/ColoringKit
-        run: swift run -c release pagetool catalog ../../Content/catalog.json
+          xcodebuild -version
+          xcodebuild build -quiet \
+            -project Splotch.xcodeproj -scheme Splotch \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO

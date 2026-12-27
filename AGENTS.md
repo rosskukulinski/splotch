@@ -10,15 +10,16 @@ storage). It makes no network calls and has no accounts; keep it that way.
 
 ## Build and test
 
-CI (`.github/workflows/ci.yml`, workflow `CI`) runs two jobs on `macos-latest`:
+CI (`.github/workflows/ci.yml`, workflow `CI`) runs three jobs on `macos-latest`:
 
-- `Engine tests + page validation`: `swift test` in `Packages/ColoringKit`,
-  then `swift run -c release pagetool catalog ../../Content/catalog.json`.
+- `Engine tests`: `swift test` in `Packages/ColoringKit`.
+- `Page validation`: `swift run -c release pagetool catalog
+  ../../Content/catalog.json` in `Packages/ColoringKit`.
 - `Build iPad app (simulator, unsigned)`: `xcodegen generate`, then
   `xcodebuild build -project Splotch.xcodeproj -scheme Splotch
   -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO`.
 
-A PR merges when both are green and the reviewer agent's LGTM is on the head
+A PR merges when all are green and the reviewer agent's LGTM is on the head
 commit; the `agent-dispatch/merge-gate` status that the `main` ruleset
 requires is set by the merge gate at that moment, never by hand.
 
@@ -94,8 +95,8 @@ mistakes in `App/`, not all. If you changed `App/` and can't run
 
 ## Definition of done
 
-- `make test`, `make pages` and `make typecheck` pass; CI's two jobs are
-  green.
+- `make test`, `make pages` and `make typecheck` pass; CI's three jobs
+  are green.
 - Engine changes come with Swift Testing cases; UI-only changes say in the PR
   how they were exercised (simulator or Catalyst build).
 - No secrets or personal signing data: `Config/Local.xcconfig`, team IDs and
