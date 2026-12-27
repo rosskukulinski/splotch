@@ -331,17 +331,20 @@ actor ArtworkSaver {
     }
 
     func save(snapshot: ArtworkSnapshot, meta: ArtworkMeta?, request: CanvasRequest) throws -> ArtworkMeta {
-        let target =
-            try meta
-            ?? store.create(
-                title: request.title,
-                source: request.source,
-                importedLineArt: request.importedImage
-            )
         let fill = snapshot.fill.flatMap(PNG.encode)
         let ink = snapshot.ink.flatMap(PNG.encode)
         let thumbnail = snapshot.render(side: 512).flatMap(PNG.encode)
-        try store.save(target, fill: fill, ink: ink, thumbnail: thumbnail)
-        return store.meta(for: target.id) ?? target
+        guard let meta else {
+            return try store.create(
+                title: request.title,
+                source: request.source,
+                importedLineArt: request.importedImage,
+                fill: fill,
+                ink: ink,
+                thumbnail: thumbnail
+            )
+        }
+        try store.save(meta, fill: fill, ink: ink, thumbnail: thumbnail)
+        return store.meta(for: meta.id) ?? meta
     }
 }

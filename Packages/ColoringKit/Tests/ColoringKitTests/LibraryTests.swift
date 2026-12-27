@@ -77,4 +77,53 @@ struct LibraryTests {
         let generated = try store.create(title: "Mandala", source: .generated(generator: "mandala", seed: 4_000_000_000, text: nil))
         #expect(store.meta(for: generated.id)?.source == .generated(generator: "mandala", seed: 4_000_000_000, text: nil))
     }
+
+    /// The first save writes five files; whichever one fails, nothing may stay behind.
+    @Test(arguments: ["lineart.png", "fill.png", "ink.png", "thumb.png", "meta.json"])
+    func failedFirstSaveLeavesNothingBehind(_ failingFile: String) throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("splotch-tests-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let fullDisk = try ArtworkStore(root: root) { data, url in
+            if url.lastPathComponent == failingFile { throw CocoaError(.fileWriteOutOfSpace) }
+            try data.write(to: url, options: .atomic)
+        }
+        #expect(throws: CocoaError.self) { try createDrawing(in: fullDisk) }
+        #expect(fullDisk.list().isEmpty)
+        #expect(try FileManager.default.contentsOfDirectory(atPath: root.path).isEmpty)
+
+        // The retry, once there is space again.
+        let store = try ArtworkStore(root: root)
+        let meta = try createDrawing(in: store)
+        #expect(store.list().map(\.id) == [meta.id])
+        #expect(store.layers(for: meta.id).fill == Data([2]))
+        #expect(store.layers(for: meta.id).ink == Data([3]))
+        #expect(try Data(contentsOf: store.lineArtURL(for: meta.id)) == Data([1]))
+        #expect(try Data(contentsOf: store.thumbnailURL(for: meta.id)) == Data([4]))
+    }
+
+    /// If the app is killed during the first save there is no cleanup, so the artwork
+    /// must not be listed before all of it is there.
+    @Test func newArtworkIsListedOnlyOnceComplete() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("splotch-tests-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let reader = try ArtworkStore(root: root)
+        let store = try ArtworkStore(root: root) { data, url in
+            #expect(reader.list().isEmpty, "listed before \(url.lastPathComponent) was written")
+            try data.write(to: url, options: .atomic)
+        }
+        let meta = try createDrawing(in: store)
+        #expect(reader.list().map(\.id) == [meta.id])
+    }
+
+    @discardableResult
+    private func createDrawing(in store: ArtworkStore) throws -> ArtworkMeta {
+        try store.create(
+            title: "Drawing",
+            source: .imported,
+            importedLineArt: Data([1]),
+            fill: Data([2]),
+            ink: Data([3]),
+            thumbnail: Data([4])
+        )
+    }
 }

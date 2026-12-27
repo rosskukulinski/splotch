@@ -206,7 +206,9 @@ the app goes to the background (under a background-task assertion). The
 session hands immutable layer snapshots to an actor that PNG-encodes them off
 the main thread. Saves are chained, so overlapping saves can't create duplicate
 artworks. Nothing is written until the first mark, so browsing doesn't fill the
-gallery with blank pages.
+gallery with blank pages. The first save stores the whole artwork or nothing:
+`meta.json` is written last (the gallery skips folders without one), and a
+failed write removes the new folder, so a retry can't leave an empty duplicate.
 
 ### Budgets
 
@@ -221,7 +223,7 @@ gallery with blank pages.
 
 ## Testing
 
-- `make test`: 38 Swift Testing cases covering:
+- `make test`: 40 Swift Testing cases covering:
   - SVG paths, arcs, transforms and styles, and the potrace output format;
   - region labeling (gaps, crosses, specks) and photo import under uneven
     lighting;
@@ -229,7 +231,7 @@ gallery with blank pages.
   - snapshots and PNG round-trips;
   - generators (every generator makes a colorable page and is deterministic);
   - catalog validity;
-  - the artwork store.
+  - the artwork store, including a first save that fails partway.
 - `make pages`: validates every bundled page against its difficulty band.
 - `pagetool demo`: exercises every brush, stamp, fill and undo/redo on a page
   and writes a PNG for visual review.
