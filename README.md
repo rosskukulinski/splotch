@@ -45,6 +45,8 @@ all each iPad needs.
 
 | Command | Needs | Does |
 |---|---|---|
+| `make check` | Command Line Tools | Runs `lint`, `test`, `pages` and `typecheck`, stopping at the first failure |
+| `make lint` | Command Line Tools | Checks Swift style with `swift format` and the settings in `.swift-format` |
 | `make test` | Command Line Tools | Runs the ColoringKit engine tests (Swift Testing) |
 | `make coverage` | Command Line Tools | Runs the same tests and prints line coverage per engine file |
 | `make pages` | Command Line Tools | Validates every bundled page and the catalog |

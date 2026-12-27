@@ -1,7 +1,12 @@
-.PHONY: help test coverage pages typecheck project build-sim publish
+.PHONY: help check lint test coverage pages typecheck project build-sim publish
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-10s %s\n", $$1, $$2}'
+
+check: lint test pages typecheck ## Run lint, test, pages and typecheck; stops at the first failure
+
+lint: ## Check Swift style with swift format (settings in .swift-format)
+	./scripts/lint.sh
 
 test: ## Run the engine tests (Command Line Tools are enough)
 	cd Packages/ColoringKit && swift test
