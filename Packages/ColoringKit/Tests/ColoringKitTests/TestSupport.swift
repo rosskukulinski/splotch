@@ -10,8 +10,8 @@ func squareArt(lineWidth: CGFloat = 20) -> LineArt {
     return LineArt(elements: [.outline(path, width: lineWidth)])
 }
 
-/// Reads one pixel (row 0 = top) of any image as straight sRGB.
-func pixel(_ image: CGImage, x: Int, y: Int) -> RGBA8 {
+/// Reads every pixel (row 0 = top) of any image as sRGB bytes: R, G, B, A, premultiplied.
+func pixels(_ image: CGImage) -> [UInt8] {
     let width = image.width, height = image.height
     var bytes = [UInt8](repeating: 0, count: width * height * 4)
     bytes.withUnsafeMutableBytes { buffer in
@@ -26,7 +26,13 @@ func pixel(_ image: CGImage, x: Int, y: Int) -> RGBA8 {
         )!
         context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
     }
-    let index = (y * width + x) * 4
+    return bytes
+}
+
+/// Reads one pixel (row 0 = top) of any image as straight sRGB.
+func pixel(_ image: CGImage, x: Int, y: Int) -> RGBA8 {
+    let bytes = pixels(image)
+    let index = (y * image.width + x) * 4
     return RGBA8(r: bytes[index], g: bytes[index + 1], b: bytes[index + 2], a: bytes[index + 3])
 }
 
