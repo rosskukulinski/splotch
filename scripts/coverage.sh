@@ -15,7 +15,7 @@ rows="$(jq -r '
   .data[0].files[]
   | select(.filename | contains("/Packages/ColoringKit/Sources/ColoringKit/"))
   | [(.filename | sub(".*/Sources/ColoringKit/"; "")), .summary.lines.covered, .summary.lines.count]
-  | @tsv' "$report" | sort)"
+  | @tsv' "$report" | LC_ALL=C sort)"
 
 if [ -z "$rows" ]; then
   echo "No ColoringKit sources in the coverage report at $report" >&2
