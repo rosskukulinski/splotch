@@ -48,12 +48,37 @@ targets:
         SUPPORTS_MACCATALYST: NO
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
         SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+  # Runs inside the app. ColoringKit isn't a dependency here on purpose: the tests use
+  # the copy linked into the app, and a second one would have its own, different types.
+  SplotchTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    configFiles:
+      Debug: Config/App.xcconfig
+      Release: Config/App.xcconfig
+    sources:
+      - path: AppTests
+    dependencies:
+      - target: Splotch
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_PREFIX).splotch.tests
+        TARGETED_DEVICE_FAMILY: "2"
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
 schemes:
   Splotch:
     build:
       targets:
         Splotch: all
+        SplotchTests: [test]
     run:
       config: Debug
+    test:
+      config: Debug
+      targets:
+        - SplotchTests
     archive:
       config: Release
