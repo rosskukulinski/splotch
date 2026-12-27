@@ -1,10 +1,13 @@
-.PHONY: help test pages typecheck project build-sim publish
+.PHONY: help test coverage pages typecheck project build-sim publish
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-10s %s\n", $$1, $$2}'
 
 test: ## Run the engine tests (Command Line Tools are enough)
 	cd Packages/ColoringKit && swift test
+
+coverage: ## Run the engine tests and print line coverage per file
+	./scripts/coverage.sh
 
 pages: ## Validate every bundled page and the catalog
 	cd Packages/ColoringKit && swift run -c release pagetool catalog ../../Content/catalog.json
