@@ -30,7 +30,8 @@ final class AppModel {
     @ObservationIgnored let thumbnails = ThumbnailCache()
 
     init() {
-        let content = Bundle.main.url(forResource: "Content", withExtension: nil)
+        let content =
+            Bundle.main.url(forResource: "Content", withExtension: nil)
             ?? Bundle.main.bundleURL.appendingPathComponent("Content", isDirectory: true)
         contentURL = content
         catalog = (try? PageCatalog.load(from: content.appendingPathComponent("catalog.json"))) ?? PageCatalog()

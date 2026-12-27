@@ -1,6 +1,7 @@
 import CoreGraphics
 import Foundation
 import Testing
+
 @testable import ColoringKit
 
 @Suite("Path data")
@@ -38,15 +39,15 @@ struct PathDataTests {
 struct SVGTests {
     @Test func stylesInheritanceAndIgnoredElements() throws {
         let svg = """
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100">
-          <g stroke="#000" fill="none" stroke-width="4" transform="translate(10 0)">
-            <rect x="0" y="0" width="50" height="50"/>
-            <circle cx="100" cy="50" r="20" style="fill:#fff;stroke-width:2"/>
-          </g>
-          <defs><circle cx="1" cy="1" r="1"/></defs>
-          <text x="0" y="0">ignored</text>
-        </svg>
-        """
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100">
+              <g stroke="#000" fill="none" stroke-width="4" transform="translate(10 0)">
+                <rect x="0" y="0" width="50" height="50"/>
+                <circle cx="100" cy="50" r="20" style="fill:#fff;stroke-width:2"/>
+              </g>
+              <defs><circle cx="1" cy="1" r="1"/></defs>
+              <text x="0" y="0">ignored</text>
+            </svg>
+            """
         let art = try SVGLineArt.parse(string: svg)
         #expect(art.viewBox == CGRect(x: 0, y: 0, width: 200, height: 100))
         #expect(art.elements.count == 2)
@@ -92,12 +93,12 @@ struct SVGTests {
     @Test func readsPotraceStyleOutput() throws {
         // potrace -s emits a flipped, scaled group of filled relative paths.
         let svg = """
-        <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="100pt" height="100pt" viewBox="0 0 100 100">
-        <g transform="translate(0,100) scale(0.1,-0.1)" fill="#000000" stroke="none">
-        <path d="M100 100 l800 0 0 800 -800 0 z m100 100 l0 600 600 0 0 -600 -600 0 z"/>
-        </g>
-        </svg>
-        """
+            <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="100pt" height="100pt" viewBox="0 0 100 100">
+            <g transform="translate(0,100) scale(0.1,-0.1)" fill="#000000" stroke="none">
+            <path d="M100 100 l800 0 0 800 -800 0 z m100 100 l0 600 600 0 0 -600 -600 0 z"/>
+            </g>
+            </svg>
+            """
         let art = try SVGLineArt.parse(string: svg)
         let page = PreparedPage.lineArt(art, size: 200)
         // A thick square ring: inside + outside.

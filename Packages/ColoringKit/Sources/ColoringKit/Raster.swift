@@ -61,15 +61,17 @@ public final class RGBABuffer {
     /// An unflipped (y-up) context over the buffer's memory; images drawn with
     /// `draw(_:in:)` land upright.
     public func withContext<T>(_ body: (CGContext) throws -> T) rethrows -> T? {
-        guard let context = CGContext(
-            data: data,
-            width: width,
-            height: height,
-            bitsPerComponent: 8,
-            bytesPerRow: bytesPerRow,
-            space: ImageUtil.sRGB,
-            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
-        ) else { return nil }
+        guard
+            let context = CGContext(
+                data: data,
+                width: width,
+                height: height,
+                bitsPerComponent: 8,
+                bytesPerRow: bytesPerRow,
+                space: ImageUtil.sRGB,
+                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+            )
+        else { return nil }
         return try body(context)
     }
 
@@ -105,7 +107,8 @@ public enum ImageUtil {
     /// Wraps tightly packed RGBA8 bytes (premultiplied, or opaque with ignored alpha).
     public static func makeImage(rgba: [UInt8], width: Int, height: Int, opaque: Bool) -> CGImage? {
         guard width > 0, height > 0, rgba.count == width * height * 4,
-              let provider = CGDataProvider(data: Data(rgba) as CFData) else { return nil }
+            let provider = CGDataProvider(data: Data(rgba) as CFData)
+        else { return nil }
         let alpha: CGImageAlphaInfo = opaque ? .noneSkipLast : .premultipliedLast
         return CGImage(
             width: width,
@@ -137,15 +140,17 @@ public enum ImageUtil {
 
     /// Draws `image` scaled into a new square image (used for thumbnails).
     public static func scaled(_ image: CGImage, to side: Int, opaque: Bool = true) -> CGImage? {
-        guard let context = CGContext(
-            data: nil,
-            width: side,
-            height: side,
-            bitsPerComponent: 8,
-            bytesPerRow: 0,
-            space: sRGB,
-            bitmapInfo: (opaque ? CGImageAlphaInfo.noneSkipLast : .premultipliedLast).rawValue
-        ) else { return nil }
+        guard
+            let context = CGContext(
+                data: nil,
+                width: side,
+                height: side,
+                bitsPerComponent: 8,
+                bytesPerRow: 0,
+                space: sRGB,
+                bitmapInfo: (opaque ? CGImageAlphaInfo.noneSkipLast : .premultipliedLast).rawValue
+            )
+        else { return nil }
         context.interpolationQuality = .high
         if opaque {
             context.setFillColor(gray: 1, alpha: 1)

@@ -14,7 +14,8 @@ struct BuildInfo {
         version = bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
         build = bundle.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
         expiresAt = Self.provisioningExpiry(in: bundle)
-        let host = (bundle.object(forInfoDictionaryKey: "SplotchOTAHost") as? String)?
+        let host =
+            (bundle.object(forInfoDictionaryKey: "SplotchOTAHost") as? String)?
             .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         updateURL = (host.isEmpty || host.hasPrefix("$(")) ? nil : URL(string: "https://\(host)/splotch")
     }
