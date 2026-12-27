@@ -36,10 +36,17 @@ public struct ArtworkMeta: Codable, Sendable, Identifiable, Hashable {
 /// Kept in Application Support, which iCloud device backups include.
 public final class ArtworkStore: Sendable {
     public let root: URL
+    private let write: @Sendable (Data, URL) throws -> Void
 
-    public init(root: URL) throws {
+    public convenience init(root: URL) throws {
+        try self.init(root: root) { data, url in try data.write(to: url, options: .atomic) }
+    }
+
+    /// Tests pass their own `write` to make chosen files fail, as on a full iPad.
+    init(root: URL, write: @escaping @Sendable (Data, URL) throws -> Void) throws {
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         self.root = root
+        self.write = write
     }
 
     public func folder(for id: UUID) -> URL { root.appendingPathComponent(id.uuidString, isDirectory: true) }
@@ -72,12 +79,28 @@ public final class ArtworkStore: Sendable {
         .sorted { $0.updatedAt > $1.updatedAt }
     }
 
+    /// Stores a new artwork with its first layers, or nothing at all: if a write fails, the
+    /// folder is removed so a retry can't leave an empty duplicate. `meta.json` goes last
+    /// because `list()` skips folders without one, even if the app is killed partway.
     @discardableResult
-    public func create(title: String, source: ArtworkSource, importedLineArt: Data? = nil) throws -> ArtworkMeta {
+    public func create(
+        title: String,
+        source: ArtworkSource,
+        importedLineArt: Data? = nil,
+        fill: Data? = nil,
+        ink: Data? = nil,
+        thumbnail: Data? = nil
+    ) throws -> ArtworkMeta {
         let meta = ArtworkMeta(title: title, source: source)
-        try FileManager.default.createDirectory(at: folder(for: meta.id), withIntermediateDirectories: true)
-        if let importedLineArt { try importedLineArt.write(to: lineArtURL(for: meta.id), options: .atomic) }
-        try writeMeta(meta)
+        do {
+            try FileManager.default.createDirectory(at: folder(for: meta.id), withIntermediateDirectories: true)
+            if let importedLineArt { try write(importedLineArt, lineArtURL(for: meta.id)) }
+            try writeLayers(for: meta.id, fill: fill, ink: ink, thumbnail: thumbnail)
+            try writeMeta(meta)
+        } catch {
+            try? delete(meta.id)
+            throw error
+        }
         return meta
     }
 
@@ -91,9 +114,7 @@ public final class ArtworkStore: Sendable {
         var updated = meta
         updated.updatedAt = Date()
         try FileManager.default.createDirectory(at: folder(for: meta.id), withIntermediateDirectories: true)
-        if let fill { try fill.write(to: fillURL(for: meta.id), options: .atomic) }
-        if let ink { try ink.write(to: inkURL(for: meta.id), options: .atomic) }
-        if let thumbnail { try thumbnail.write(to: thumbnailURL(for: meta.id), options: .atomic) }
+        try writeLayers(for: meta.id, fill: fill, ink: ink, thumbnail: thumbnail)
         try writeMeta(updated)
     }
 
@@ -115,7 +136,13 @@ public final class ArtworkStore: Sendable {
         return copy
     }
 
+    private func writeLayers(for id: UUID, fill: Data?, ink: Data?, thumbnail: Data?) throws {
+        if let fill { try write(fill, fillURL(for: id)) }
+        if let ink { try write(ink, inkURL(for: id)) }
+        if let thumbnail { try write(thumbnail, thumbnailURL(for: id)) }
+    }
+
     private func writeMeta(_ meta: ArtworkMeta) throws {
-        try Self.encoder().encode(meta).write(to: metaURL(for: meta.id), options: .atomic)
+        try write(Self.encoder().encode(meta), metaURL(for: meta.id))
     }
 }
