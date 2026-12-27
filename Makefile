@@ -1,4 +1,4 @@
-.PHONY: help test pages typecheck project build-sim publish
+.PHONY: help test pages typecheck project build-sim test-app publish
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-10s %s\n", $$1, $$2}'
@@ -18,6 +18,9 @@ project: ## Generate Splotch.xcodeproj (brew install xcodegen)
 build-sim: project ## Build for the iPad simulator (needs Xcode)
 	xcodebuild build -quiet -project Splotch.xcodeproj -scheme Splotch \
 		-destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+
+test-app: project ## Run the app tests on an iPad simulator (needs Xcode)
+	./scripts/test-app.sh
 
 publish: project ## Build, sign and upload to your ota server (needs Xcode + ota)
 	ota publish

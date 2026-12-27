@@ -235,7 +235,9 @@ gallery with blank pages.
   and writes a PNG for visual review.
 - `make typecheck`: type-checks the app against the Mac Catalyst SDK without
   Xcode.
-- CI also builds the app with the iOS simulator SDK.
+- `make test-app`: builds the app and tests autosave (`CanvasController`) on an
+  iPad simulator. It covers when a drawing is stored, overlapping saves,
+  reopening, and retrying after a failed save. CI runs it too.
 
 ## Roadmap
 

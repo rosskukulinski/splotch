@@ -26,18 +26,13 @@ jobs:
         run: swift run -c release pagetool catalog ../../Content/catalog.json
 
   app:
-    name: Build iPad app (simulator, unsigned)
+    name: Build and test iPad app (simulator, unsigned)
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v5
       - name: Install XcodeGen
         run: brew install xcodegen
-      - name: Generate project
-        run: xcodegen generate
-      - name: Build
+      - name: Build and test
         run: |
           xcodebuild -version
-          xcodebuild build -quiet \
-            -project Splotch.xcodeproj -scheme Splotch \
-            -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO
+          make test-app

@@ -25,8 +25,8 @@ subscriptions, no accounts, no network.
 - **Grown-up controls**: a parent gate guards deleting, sharing and settings.
   There's an optional Pencil-only mode.
 
-> **Status: early (v0.1).** The engine is unit-tested, CI builds the iPad app,
-> and its UI has been exercised end to end as a Mac Catalyst build (that's where
+> **Status: early (v0.1).** The engine and autosave are tested, CI builds the iPad
+> app, and its UI has been exercised end to end as a Mac Catalyst build (that's where
 > these screenshots come from). It hasn't run on a real iPad yet. Issues and pull
 > requests are welcome.
 
@@ -50,10 +50,12 @@ all each iPad needs.
 | `make typecheck` | Command Line Tools | Type-checks the iPad app against the Mac Catalyst SDK |
 | `make project` | XcodeGen | Generates `Splotch.xcodeproj` from `project.yml` |
 | `make build-sim` | Xcode | Builds for the iPad simulator |
+| `make test-app` | Xcode | Runs the app tests on an iPad simulator |
 | `make publish` | Xcode + `ota` | Archives, signs and uploads a build |
 
 ```
 App/                    SwiftUI + UIKit app (iPadOS 17+)
+AppTests/               App unit tests (autosave)
 Packages/ColoringKit/   Engine: SVG parsing, regions, brushes, fill, undo,
                         generators, storage — plus the `pagetool` CLI
 Content/                catalog.json + pages/*.svg (CC0)
