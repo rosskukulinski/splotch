@@ -38,7 +38,13 @@ fi
 common=(-project Splotch.xcodeproj -scheme Splotch
   -destination "platform=iOS Simulator,id=$SIMULATOR_ID" CODE_SIGNING_ALLOWED=NO)
 
+# A simulator's first boot takes minutes on a fresh CI machine, so start it now and
+# build meanwhile. Does nothing if it's already booted.
+xcrun simctl bootstatus "$SIMULATOR_ID" -b &
+boot=$!
+
 xcodebuild build-for-testing -quiet "${common[@]}"
+wait "$boot"
 # Not quiet, so the log shows which tests ran.
 xcodebuild test-without-building "${common[@]}" \
   -parallel-testing-enabled NO -collect-test-diagnostics never "$@"
