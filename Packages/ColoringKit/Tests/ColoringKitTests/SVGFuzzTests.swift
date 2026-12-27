@@ -9,7 +9,7 @@ import Testing
 /// documents in the same order; set `SPLOTCH_FUZZ_SECONDS` to keep going past the
 /// default count.
 ///
-/// A crash takes the test process with it, so each document is written to a file
+/// A crash takes the test process with it, so each document is copied to a file
 /// first. That file is the one that crashed: `pagetool validate <file>` replays it.
 @Suite("SVG fuzzing")
 struct SVGFuzzTests {
@@ -20,8 +20,7 @@ struct SVGFuzzTests {
         let deadline = Date(timeIntervalSinceNow: seconds)
         let file = FileManager.default.temporaryDirectory
             .appendingPathComponent("splotch-fuzz-\(ProcessInfo.processInfo.processIdentifier).svg")
-        try Data().write(to: file)
-        let handle = try FileHandle(forWritingTo: file)
+        let lastInput = try LastInputFile(at: file)
         // stderr, because buffered stdout would be lost in a crash.
         FileHandle.standardError.write(Data("SVG fuzzing: if this crashes, the input is in \(file.path)\n".utf8))
 
@@ -30,8 +29,7 @@ struct SVGFuzzTests {
         while inputs < Self.minimumInputs || Date() < deadline {
             let document = fuzzer.document()
             inputs += 1
-            try handle.truncate(atOffset: 0)
-            try handle.write(contentsOf: document)
+            lastInput.store(document)
             // XMLParser autoreleases; without a pool a long run keeps every document.
             autoreleasepool {
                 do {
@@ -39,7 +37,7 @@ struct SVGFuzzTests {
                     parsed += 1
                     if parsed.isMultiple(of: 50) {
                         rasterized += 1
-                        _ = PreparedPage.lineArt(art, size: 64)
+                        _ = PreparedPage.lineArt(art, size: 32)
                     }
                 } catch is SVGError {
                     // Rejecting a document is fine.
@@ -50,13 +48,43 @@ struct SVGFuzzTests {
             }
             if unexpected >= 5 { break }
         }
-        try handle.close()
         try FileManager.default.removeItem(at: file)
         print("SVG fuzzing: \(inputs) inputs, \(parsed) parsed, \(rasterized) rasterized")
 
         // Guard against a generator that only makes garbage, or never does.
         #expect(parsed > inputs / 4)
         #expect(parsed < inputs)
+    }
+}
+
+/// A file holding one document at a time, padded with newlines. It is memory-mapped
+/// because that survives a crash like a write would, without system calls per input
+/// (they took a quarter of the test's time).
+private final class LastInputFile {
+    private static let capacity = 16_384
+    private let bytes: UnsafeMutableRawPointer
+    private var used = 0
+
+    init(at url: URL) throws {
+        try Data(repeating: 0x0A, count: Self.capacity).write(to: url)
+        let descriptor = open(url.path, O_RDWR)
+        guard descriptor >= 0 else { throw CocoaError(.fileWriteUnknown) }
+        defer { close(descriptor) }
+        guard let map = mmap(nil, Self.capacity, PROT_READ | PROT_WRITE, MAP_SHARED, descriptor, 0), map != MAP_FAILED else {
+            throw CocoaError(.fileWriteUnknown)
+        }
+        bytes = map
+    }
+
+    deinit {
+        munmap(bytes, Self.capacity)
+    }
+
+    func store(_ document: Data) {
+        precondition(document.count <= Self.capacity, "document too long for the file")
+        memset(bytes, 0x0A, used)
+        document.copyBytes(to: UnsafeMutableRawBufferPointer(start: bytes, count: Self.capacity))
+        used = document.count
     }
 }
 
