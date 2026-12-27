@@ -1,0 +1,36 @@
+name: Experiment (temporary)
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  sim:
+    name: ${{ matrix.variant }}
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [ten-iterations, oldest-runtime, no-chaining]
+    steps:
+      - uses: actions/checkout@v5
+      - run: brew install xcodegen
+      - run: xcrun simctl list runtimes; xcrun simctl list devices available | grep -E "^--|iPad"
+      - name: Run
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          xcodegen generate
+          case "$VARIANT" in
+            ten-iterations) ./scripts/test-app.sh -test-iterations 10 ;;
+            oldest-runtime)
+              SIMULATOR_ID=$(xcrun simctl list devices available --json | jq -r '
+                [.devices | to_entries[] | select(.key | contains("SimRuntime.iOS-"))
+                 | .key as $k | .value[] | select(.name | startswith("iPad")) | {k: $k, udid}]
+                | sort_by(.k) | first | .udid')
+              export SIMULATOR_ID
+              ./scripts/test-app.sh ;;
+            no-chaining)
+              sed -i '' 's/await previous?.value$/_ = previous/' App/Canvas/CanvasController.swift
+              git diff --stat --exit-code App && exit 99
+              ./scripts/test-app.sh ;;
+          esac
