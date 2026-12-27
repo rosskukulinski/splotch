@@ -161,7 +161,7 @@ final class CanvasPageView: UIView {
     func configure(for session: ColoringSession) {
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        tiles.forEach { $0.removeFromSuperlayer() }
+        for tile in tiles { tile.removeFromSuperlayer() }
         tiles.removeAll()
         canvasSize = session.size
         let side = Self.tileSide

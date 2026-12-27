@@ -26,12 +26,13 @@ private struct ParentGateModifier: ViewModifier {
                 let action = approved
                 approved = nil
                 action?.action()
+            },
+            content: { request in
+                ParentGateView(reason: request.reason) {
+                    approved = request
+                }
             }
-        ) { request in
-            ParentGateView(reason: request.reason) {
-                approved = request
-            }
-        }
+        )
     }
 }
 

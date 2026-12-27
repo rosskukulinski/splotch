@@ -225,8 +225,8 @@ func validateCatalog(_ arguments: ArraySlice<String>) {
             errors.append("\(page.id): \(error)")
         }
     }
-    warnings.forEach { print("warning: \($0)") }
-    errors.forEach { print("error: \($0)") }
+    for warning in warnings { print("warning: \(warning)") }
+    for error in errors { print("error: \(error)") }
     print("\(catalog.allPages.count) pages in \(catalog.categories.count) categories: \(errors.count) errors, \(warnings.count) warnings")
     if !errors.isEmpty { exit(1) }
 }
