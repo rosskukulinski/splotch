@@ -236,6 +236,8 @@ failed write removes the new folder, so a retry can't leave an empty duplicate.
   - generators (every generator makes a colorable page and is deterministic);
   - catalog validity;
   - the artwork store, including a first save that fails partway.
+- `make coverage`: runs the same tests and prints line coverage per engine file.
+  CI runs this one and puts the table in the job summary.
 - `make pages`: validates every bundled page against its difficulty band.
 - `pagetool demo`: exercises every brush, stamp, fill and undo/redo on a page
   and writes a PNG for visual review.

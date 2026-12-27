@@ -46,6 +46,7 @@ all each iPad needs.
 | Command | Needs | Does |
 |---|---|---|
 | `make test` | Command Line Tools | Runs the ColoringKit engine tests (Swift Testing) |
+| `make coverage` | Command Line Tools | Runs the same tests and prints line coverage per engine file |
 | `make pages` | Command Line Tools | Validates every bundled page and the catalog |
 | `make typecheck` | Command Line Tools | Type-checks the iPad app against the Mac Catalyst SDK |
 | `make project` | XcodeGen | Generates `Splotch.xcodeproj` from `project.yml` |

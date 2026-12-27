@@ -12,8 +12,10 @@ storage). It makes no network calls and has no accounts; keep it that way.
 
 CI (`.github/workflows/ci.yml`, workflow `CI`) runs two jobs on `macos-latest`:
 
-- `Engine tests + page validation`: `swift test` in `Packages/ColoringKit`,
-  then `swift run -c release pagetool catalog ../../Content/catalog.json`.
+- `Engine tests + page validation`: `scripts/coverage.sh` (`swift test` in
+  `Packages/ColoringKit`, plus a line-coverage table in the log and the job
+  summary; no threshold), then
+  `swift run -c release pagetool catalog ../../Content/catalog.json`.
 - `Build iPad app (simulator, unsigned)`: `xcodegen generate`, then
   `xcodebuild build -project Splotch.xcodeproj -scheme Splotch
   -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO`.
@@ -25,7 +27,8 @@ requires is set by the merge gate at that moment, never by hand.
 Locally, the Command Line Tools are enough for everything but the app build:
 
 ```sh
-make test        # CI's swift test (Swift Testing; about 20 s from cold)
+make test        # the engine tests (Swift Testing; about 20 s from cold)
+make coverage    # the same tests plus line coverage per engine file, as CI runs them
 make pages       # CI's pagetool catalog: 0 errors is the bar, warnings are not fatal
 make typecheck   # type-checks App/ against the Mac Catalyst SDK (stand-in for the CI build)
 make build-sim   # the real CI build; needs full Xcode and XcodeGen
