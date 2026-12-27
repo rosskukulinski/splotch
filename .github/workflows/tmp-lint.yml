@@ -1,0 +1,20 @@
+name: Temporary lint check
+on:
+  push:
+    branches: [agent/issue-5-12262232]
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: swift --version; swift format --version
+      - name: Lint passes
+        run: swift format lint --strict -p $(git ls-files '*.swift')
+      - name: Formatter agrees
+        run: swift format -i -p $(git ls-files '*.swift') && git diff --exit-code
+      - name: A misformatted file fails
+        run: |
+          printf 'func f() {\n  let a = 1;\n}\n' > App/Bad.swift
+          if swift format lint --strict -p App/Bad.swift; then exit 1; fi
