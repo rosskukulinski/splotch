@@ -16,26 +16,38 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  engine:
-    name: Engine tests
+  # TEMPORARY: SwiftPM .build cache experiment for #7, reverted in a later commit.
+  cached:
+    name: ${{ matrix.kind }} cached (${{ matrix.mtime }} mtimes)
     runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [engine, pages]
+        mtime: [checkout, git]
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - name: Toolchain
+        run: swift --version
+      - name: Set mtimes from git history
+        if: matrix.mtime == 'git'
         run: |
-          xcodebuild -version
-          swift --version
+          git ls-files Packages Content | while IFS= read -r f; do
+            touch -t "$(date -r "$(git log -1 --format=%ct -- "$f")" +%Y%m%d%H%M.%S)" "$f"
+          done
+      - name: Restore .build
+        uses: actions/cache@v6
+        with:
+          path: Packages/ColoringKit/.build
+          key: exp7-${{ matrix.kind }}-${{ matrix.mtime }}-${{ hashFiles('Packages/ColoringKit/**') }}
       - name: Test ColoringKit
+        if: matrix.kind == 'engine'
         working-directory: Packages/ColoringKit
         run: swift test
-
-  # Separate from the engine tests so a broken page is reported even when they fail.
-  pages:
-    name: Page validation
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v5
       - name: Validate pages
+        if: matrix.kind == 'pages'
         working-directory: Packages/ColoringKit
         run: swift run -c release pagetool catalog ../../Content/catalog.json
 
