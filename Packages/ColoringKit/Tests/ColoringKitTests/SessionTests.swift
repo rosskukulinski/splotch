@@ -133,4 +133,122 @@ struct SessionTests {
         #expect(pixel(try #require(restored.compositeImage(includeLineArt: false)), x: 100, y: 100) == red)
         #expect(!restored.canUndo)
     }
+
+    // MARK: - Every brush, whole images
+
+    /// A page with something under the stroke: a filled square, and an ink band on bare paper left of it.
+    /// The band is not on the fill because the eraser's soft edge really does change there on lift:
+    /// `commit` fades fill and ink separately, while `composeTile` fades the two blended together.
+    func paintedSession() -> ColoringSession {
+        let session = session()
+        session.fill(at: CGPoint(x: 100, y: 100), color: red)
+        session.beginStroke(
+            at: StrokePoint(x: 36, y: 60), brush: BrushSettings(kind: .paint, color: blue, width: 8), stayInLines: false)
+        session.continueStroke([StrokePoint(x: 36, y: 140)])
+        session.endStroke()
+        return session
+    }
+
+    /// A wavy stroke that starts inside the square, crosses its left edge and the ink band,
+    /// and ends near the page edge, with changing pressure.
+    let wavyStroke: [StrokePoint] = stride(from: 130, through: 8, by: -4).map { (x: Int) -> StrokePoint in
+        let phase = Double(x) / 12
+        let y: Double = 100 + 12 * sin(phase)
+        let pressure: Double = 0.55 + 0.3 * cos(phase)
+        return StrokePoint(x: CGFloat(x), y: CGFloat(y), pressure: CGFloat(pressure))
+    }
+
+    func testBrush(_ kind: BrushKind) -> BrushSettings {
+        BrushSettings(kind: kind, color: RGBA8(r: 40, g: 170, b: 90), width: 10)
+    }
+
+    func drawWavyStroke(in session: ColoringSession, kind: BrushKind, stayInLines: Bool) {
+        session.beginStroke(at: wavyStroke[0], brush: testBrush(kind), stayInLines: stayInLines)
+        session.continueStroke(Array(wavyStroke.dropFirst()))
+    }
+
+    func layerPixels(_ session: ColoringSession) throws -> [UInt8] {
+        let layers = session.layerImages()
+        return pixels(try #require(layers.fill)) + pixels(try #require(layers.ink))
+    }
+
+    /// How many bytes differ by more than `tolerance`. Tests expect a count of 0 rather than comparing
+    /// the arrays, because a failed `#expect` would print both images.
+    func differences(_ a: [UInt8], _ b: [UInt8], tolerance: Int = 0) -> Int {
+        guard a.count == b.count else { return Swift.max(a.count, b.count) }
+        var count = 0
+        for i in a.indices where a[i] != b[i] {
+            let difference: Int = abs(Int(a[i]) - Int(b[i]))
+            if difference > tolerance { count += 1 }
+        }
+        return count
+    }
+
+    /// `endStroke()` draws one more segment, from the last midpoint to the last point: this is
+    /// that segment plus the brush width (glitter's sparkles reach past the stroke's edge).
+    func tailArea(_ kind: BrushKind, in page: PixelRect) -> PixelRect {
+        let last = wavyStroke[wavyStroke.count - 1], previous = wavyStroke[wavyStroke.count - 2]
+        let start = previous.point.midpoint(to: last.point)
+        let segment = CGRect(origin: start, size: .zero).union(CGRect(origin: last.point, size: .zero))
+        let width = testBrush(kind).strokeWidth(pressure: last.pressure)
+        return PixelRect(enclosing: segment.insetBy(dx: -width, dy: -width)).clamped(width: page.width, height: page.height)
+    }
+
+    func blank(_ rect: PixelRect, in image: inout [UInt8], width: Int) {
+        for y in rect.y..<rect.maxY {
+            for i in (y * width + rect.x) * 4..<(y * width + rect.maxX) * 4 { image[i] = 0 }
+        }
+    }
+
+    /// `composeTile` blends the live stroke and `commit` blends it into the ink layer with separate
+    /// copies of the same math; if they drift apart, a stroke visibly changes when the child lifts.
+    @Test(arguments: BrushKind.allCases, [true, false])
+    func liveStrokeMatchesCommittedStroke(_ kind: BrushKind, stayInLines: Bool) throws {
+        let session = paintedSession()
+        let page = PixelRect.square(session.size)
+        var before = pixels(try #require(session.composeTile(page)))
+        drawWavyStroke(in: session, kind: kind, stayInLines: stayInLines)
+        var live = pixels(try #require(session.composeTile(page)))
+        session.endStroke()
+        var committed = pixels(try #require(session.composeTile(page)))
+
+        // A clipped stroke ends outside its region, so its tail is invisible and everything is compared.
+        if !stayInLines {
+            let tail = tailArea(kind, in: page)
+            blank(tail, in: &before, width: page.width)
+            blank(tail, in: &live, width: page.width)
+            blank(tail, in: &committed, width: page.width)
+        }
+        #expect(differences(before, live) > 1000)
+        // Unclipped strokes cross the ink band, whose antialiased edges round one step differently
+        // when the stroke is merged into the ink before the paper shows through.
+        #expect(differences(live, committed, tolerance: stayInLines ? 0 : 1) == 0)
+    }
+
+    @Test(arguments: BrushKind.allCases)
+    func undoAndRedoAreExactForEveryBrush(_ kind: BrushKind) throws {
+        let session = paintedSession()
+        let before = try layerPixels(session)
+        drawWavyStroke(in: session, kind: kind, stayInLines: false)
+        session.endStroke()
+        let after = try layerPixels(session)
+        #expect(differences(before, after) > 1000)
+        session.undo()
+        #expect(differences(try layerPixels(session), before) == 0)
+        session.redo()
+        #expect(differences(try layerPixels(session), after) == 0)
+    }
+
+    @Test func startOverEmptiesBothLayersAndUndoes() throws {
+        let session = paintedSession()
+        let before = try layerPixels(session)
+        let layers = session.layerImages()
+        for layer in [layers.fill, layers.ink] {
+            #expect(pixels(try #require(layer)).contains { $0 != 0 })
+        }
+        session.clearAll()
+        #expect(session.isEmpty)
+        session.undo()
+        #expect(differences(try layerPixels(session), before) == 0)
+    }
 }
