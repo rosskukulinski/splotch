@@ -243,6 +243,8 @@ failed write removes the new folder, so a retry can't leave an empty duplicate.
   and writes a PNG for visual review.
 - `make typecheck`: type-checks the app against the Mac Catalyst SDK without
   Xcode.
+- `make lint`: checks Swift style with `swift format`; CI runs it too.
+- `make check`: runs lint, tests, page validation and the type-check in one go.
 - CI also builds the app with the iOS simulator SDK.
 
 ## Roadmap

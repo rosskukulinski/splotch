@@ -12,9 +12,9 @@ storage). It makes no network calls and has no accounts; keep it that way.
 
 CI (`.github/workflows/ci.yml`, workflow `CI`) runs two jobs on `macos-latest`:
 
-- `Engine tests + page validation`: `scripts/coverage.sh` (`swift test` in
-  `Packages/ColoringKit`, plus a line-coverage table in the log and the job
-  summary; no threshold), then
+- `Engine tests + page validation`: `make lint`, `scripts/coverage.sh`
+  (`swift test` in `Packages/ColoringKit`, plus a line-coverage table in the
+  log and the job summary; no threshold), then
   `swift run -c release pagetool catalog ../../Content/catalog.json`.
 - `Build iPad app (simulator, unsigned)`: `xcodegen generate`, then
   `xcodebuild build -project Splotch.xcodeproj -scheme Splotch
@@ -24,9 +24,12 @@ A PR merges when both are green and the reviewer agent's LGTM is on the head
 commit; the `agent-dispatch/merge-gate` status that the `main` ruleset
 requires is set by the merge gate at that moment, never by hand.
 
-Locally, the Command Line Tools are enough for everything but the app build:
+Run `make check` before pushing. The Command Line Tools are enough for
+everything but the app build:
 
 ```sh
+make check       # lint, test, pages and typecheck; stops at the first failure
+make lint        # swift format lint --strict, settings in .swift-format
 make test        # the engine tests (Swift Testing; about 20 s from cold)
 make coverage    # the same tests plus line coverage per engine file, as CI runs them
 make pages       # CI's pagetool catalog: 0 errors is the bar, warnings are not fatal
@@ -97,14 +100,13 @@ mistakes in `App/`, not all. If you changed `App/` and can't run
 
 ## Definition of done
 
-- `make test`, `make pages` and `make typecheck` pass; CI's two jobs are
-  green.
+- `make check` passes; CI's two jobs are green.
 - Engine changes come with Swift Testing cases; UI-only changes say in the PR
   how they were exercised (simulator or Catalyst build).
 - No secrets or personal signing data: `Config/Local.xcconfig`, team IDs and
   real hostnames stay out; docs use `com.example` and `ota.example.com`.
-- One focused diff; no reformatting of files you didn't otherwise change
-  (there is no formatter yet, so match the surrounding style: 4 spaces).
+- One focused diff; no reformatting of files you didn't otherwise change.
+  `swift format -i <files>` fixes most lint findings (4 spaces, 140 columns).
 - `docs/DESIGN.md` and `docs/CONTENT.md` are updated with any behaviour they
   describe.
 - The PR body says which of the commands above were run.
