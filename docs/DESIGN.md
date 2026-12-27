@@ -223,8 +223,12 @@ failed write removes the new folder, so a retry can't leave an empty duplicate.
 
 ## Testing
 
-- `make test`: 40 Swift Testing cases covering:
+- `make test`: 57 Swift Testing cases covering:
   - SVG paths, arcs, transforms and styles, and the potrace output format;
+  - 20,000 random SVG documents from a fixed seed, which must parse or throw an
+    `SVGError`. `SPLOTCH_FUZZ_SECONDS=60 make test` keeps going for longer. Each
+    document is written to a temp file first, so a crash leaves its input behind
+    (the test prints the path);
   - region labeling (gaps, crosses, specks) and photo import under uneven
     lighting;
   - fill, stay-in-lines, eraser, undo/redo, blank-page flood fill and stamps;
