@@ -1,5 +1,6 @@
 import CoreGraphics
 import Foundation
+
 @testable import ColoringKit
 
 /// A 500×500 square outline centred on the standard 1000-unit page.
@@ -34,8 +35,8 @@ let blue = RGBA8(r: 20, g: 60, b: 230)
 
 /// Repository root, found relative to this source file.
 let repositoryRoot = URL(fileURLWithPath: #filePath)
-    .deletingLastPathComponent()      // ColoringKitTests
-    .deletingLastPathComponent()      // Tests
-    .deletingLastPathComponent()      // ColoringKit
-    .deletingLastPathComponent()      // Packages
-    .deletingLastPathComponent()      // repo root
+    .deletingLastPathComponent()  // ColoringKitTests
+    .deletingLastPathComponent()  // Tests
+    .deletingLastPathComponent()  // ColoringKit
+    .deletingLastPathComponent()  // Packages
+    .deletingLastPathComponent()  // repo root

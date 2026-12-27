@@ -120,18 +120,22 @@ public enum StampShape: String, CaseIterable, Codable, Sendable, Identifiable {
             let top = CGPoint(x: c.x, y: c.y - h * 0.22)
             let tip = CGPoint(x: c.x, y: c.y + h * 0.5)
             path.move(to: tip)
-            path.addCurve(to: CGPoint(x: c.x - w * 0.5, y: c.y - h * 0.12),
-                          control1: CGPoint(x: c.x - w * 0.12, y: c.y + h * 0.3),
-                          control2: CGPoint(x: c.x - w * 0.5, y: c.y + h * 0.1))
-            path.addCurve(to: top,
-                          control1: CGPoint(x: c.x - w * 0.5, y: c.y - h * 0.5),
-                          control2: CGPoint(x: c.x - w * 0.06, y: c.y - h * 0.52))
-            path.addCurve(to: CGPoint(x: c.x + w * 0.5, y: c.y - h * 0.12),
-                          control1: CGPoint(x: c.x + w * 0.06, y: c.y - h * 0.52),
-                          control2: CGPoint(x: c.x + w * 0.5, y: c.y - h * 0.5))
-            path.addCurve(to: tip,
-                          control1: CGPoint(x: c.x + w * 0.5, y: c.y + h * 0.1),
-                          control2: CGPoint(x: c.x + w * 0.12, y: c.y + h * 0.3))
+            path.addCurve(
+                to: CGPoint(x: c.x - w * 0.5, y: c.y - h * 0.12),
+                control1: CGPoint(x: c.x - w * 0.12, y: c.y + h * 0.3),
+                control2: CGPoint(x: c.x - w * 0.5, y: c.y + h * 0.1))
+            path.addCurve(
+                to: top,
+                control1: CGPoint(x: c.x - w * 0.5, y: c.y - h * 0.5),
+                control2: CGPoint(x: c.x - w * 0.06, y: c.y - h * 0.52))
+            path.addCurve(
+                to: CGPoint(x: c.x + w * 0.5, y: c.y - h * 0.12),
+                control1: CGPoint(x: c.x + w * 0.06, y: c.y - h * 0.52),
+                control2: CGPoint(x: c.x + w * 0.5, y: c.y - h * 0.5))
+            path.addCurve(
+                to: tip,
+                control1: CGPoint(x: c.x + w * 0.5, y: c.y + h * 0.1),
+                control2: CGPoint(x: c.x + w * 0.12, y: c.y + h * 0.3))
             path.closeSubpath()
         case .flower:
             for k in 0..<6 {
@@ -167,7 +171,7 @@ public struct GrainTexture: Sendable {
 
     public init(seed: UInt64 = 0x5EED) {
         var random = SeededRandom(seed: seed)
-        let lattice = 32           // coarse noise cells, 8 px apart, wrapping
+        let lattice = 32  // coarse noise cells, 8 px apart, wrapping
         let cell = GrainTexture.side / lattice
         let coarse = (0..<(lattice * lattice)).map { _ in random.nextDouble() }
         var out = [UInt8](repeating: 0, count: GrainTexture.side * GrainTexture.side)

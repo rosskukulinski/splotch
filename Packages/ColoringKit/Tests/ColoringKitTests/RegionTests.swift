@@ -1,6 +1,7 @@
 import CoreGraphics
 import Foundation
 import Testing
+
 @testable import ColoringKit
 
 @Suite("Regions")
@@ -98,7 +99,8 @@ struct RegionTests {
         // Paper fades from bright (left) to a dim 140 (right); the outline is 30% of local paper.
         let image = grayImage(400) { x, y in
             let paper = 250 - 110 * x / 399
-            let onLine = (y >= 100 && y < 108 || y >= 292 && y < 300) && x >= 100 && x < 300
+            let onLine =
+                (y >= 100 && y < 108 || y >= 292 && y < 300) && x >= 100 && x < 300
                 || (x >= 100 && x < 108 || x >= 292 && x < 300) && y >= 100 && y < 300
             return UInt8(onLine ? paper * 3 / 10 : paper)
         }

@@ -21,15 +21,17 @@ public struct ArtworkSnapshot: @unchecked Sendable {
     /// Flattens paper, paint and (optionally) line art into an opaque square image.
     public func render(side: Int? = nil, includeLineArt: Bool = true) -> CGImage? {
         let target = Swift.max(1, side ?? size)
-        guard let context = CGContext(
-            data: nil,
-            width: target,
-            height: target,
-            bitsPerComponent: 8,
-            bytesPerRow: 0,
-            space: ImageUtil.sRGB,
-            bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
-        ) else { return nil }
+        guard
+            let context = CGContext(
+                data: nil,
+                width: target,
+                height: target,
+                bitsPerComponent: 8,
+                bytesPerRow: 0,
+                space: ImageUtil.sRGB,
+                bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
+            )
+        else { return nil }
         let rect = CGRect(x: 0, y: 0, width: target, height: target)
         context.setFillColor(
             red: CGFloat(paper.r) / 255,

@@ -14,26 +14,27 @@ func fail(_ message: String) -> Never {
 }
 
 func usage() -> Never {
-    print("""
-    usage: pagetool <command> [options]
+    print(
+        """
+        usage: pagetool <command> [options]
 
-      render <page> <out.png> [--size N] [--regions]
-          Render one page. --regions paints every fillable region a different color,
-          so a gap in a line (two areas sharing one color) is obvious.
-      validate <page>... [--difficulty easy|medium|detailed]
-          Parse pages and print region statistics. Exits 1 on errors.
-      catalog <catalog.json>
-          Validate every catalog entry (ids, files, parsing, region counts).
-      sheet <out.png> <page>... [--size N] [--columns N] [--regions]
-          Contact sheet for reviewing many pages at once.
-      demo <page> <out.png>
-          Exercise the engine (fills, every brush, stamps, undo/redo) and save the result.
-      icon <out.png>
-          Draw the 1024x1024 app icon.
+          render <page> <out.png> [--size N] [--regions]
+              Render one page. --regions paints every fillable region a different color,
+              so a gap in a line (two areas sharing one color) is obvious.
+          validate <page>... [--difficulty easy|medium|detailed]
+              Parse pages and print region statistics. Exits 1 on errors.
+          catalog <catalog.json>
+              Validate every catalog entry (ids, files, parsing, region counts).
+          sheet <out.png> <page>... [--size N] [--columns N] [--regions]
+              Contact sheet for reviewing many pages at once.
+          demo <page> <out.png>
+              Exercise the engine (fills, every brush, stamps, undo/redo) and save the result.
+          icon <out.png>
+              Draw the 1024x1024 app icon.
 
-    <page> is an .svg file or a generator spec: gen:mandala:42, gen:stainedGlass:7,
-    gen:bubbles:3, gen:nameArt:5:Sam
-    """)
+        <page> is an .svg file or a generator spec: gen:mandala:42, gen:stainedGlass:7,
+        gen:bubbles:3, gen:nameArt:5:Sam
+        """)
     exit(2)
 }
 
@@ -217,7 +218,8 @@ func validateCatalog(_ arguments: ArraySlice<String>) {
             print("\(id) \(level) \(describe(s))")
             if s.regions < 3 { errors.append("\(page.id): only \(s.regions) regions, shapes are probably not closed") }
             if !page.difficulty.expectedRegions.contains(s.regions) {
-                warnings.append("\(page.id): \(s.regions) regions is outside the \(page.difficulty.rawValue) range \(page.difficulty.expectedRegions)")
+                warnings.append(
+                    "\(page.id): \(s.regions) regions is outside the \(page.difficulty.rawValue) range \(page.difficulty.expectedRegions)")
             }
         } catch {
             errors.append("\(page.id): \(error)")
@@ -239,10 +241,12 @@ func sheet(_ arguments: ArraySlice<String>) {
     let labelHeight = 26
     let rows = (specs.count + columns - 1) / columns
     let width = columns * cell, height = rows * (cell + labelHeight)
-    guard let context = CGContext(
-        data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
-        space: ImageUtil.sRGB, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
-    ) else { fail("could not create sheet") }
+    guard
+        let context = CGContext(
+            data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+            space: ImageUtil.sRGB, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
+        )
+    else { fail("could not create sheet") }
     context.setFillColor(gray: 1, alpha: 1)
     context.fill(CGRect(x: 0, y: 0, width: width, height: height))
     context.interpolationQuality = .high
@@ -256,8 +260,9 @@ func sheet(_ arguments: ArraySlice<String>) {
         context.setStrokeColor(gray: 0.8, alpha: 1)
         context.setLineWidth(2)
         context.stroke(frame.insetBy(dx: 3, dy: 3))
-        drawText("\(displayName(spec))  r=\(s.regions) small=\(s.small)", in: context,
-                 at: CGPoint(x: frame.minX + 8, y: frame.minY - 18), size: 15)
+        drawText(
+            "\(displayName(spec))  r=\(s.regions) small=\(s.small)", in: context,
+            at: CGPoint(x: frame.minX + 8, y: frame.minY - 18), size: 15)
     }
     guard let image = context.makeImage() else { fail("could not render sheet") }
     write(image, to: out)
@@ -303,7 +308,9 @@ func demo(_ arguments: ArraySlice<String>) {
         session.endStroke()
     }
     for (k, shape) in StampShape.allCases.enumerated() {
-        session.stamp(shape, at: CGPoint(x: 260 + CGFloat(k) * 380, y: 1880), diameter: 170, color: palette[(k * 2) % palette.count], stayInLines: false)
+        session.stamp(
+            shape, at: CGPoint(x: 260 + CGFloat(k) * 380, y: 1880), diameter: 170, color: palette[(k * 2) % palette.count],
+            stayInLines: false)
     }
 
     guard let before = session.compositeImage() else { fail("composite failed") }
@@ -321,12 +328,14 @@ func demo(_ arguments: ArraySlice<String>) {
 func icon(_ arguments: ArraySlice<String>) {
     guard let out = arguments.first else { usage() }
     let side = 1024
-    guard let context = CGContext(
-        data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: 0,
-        space: ImageUtil.sRGB, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
-    ) else { fail("could not create icon context") }
+    guard
+        let context = CGContext(
+            data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: 0,
+            space: ImageUtil.sRGB, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
+        )
+    else { fail("could not create icon context") }
     context.translateBy(x: 0, y: CGFloat(side))
-    context.scaleBy(x: 1, y: -1)   // y-down, like the pages
+    context.scaleBy(x: 1, y: -1)  // y-down, like the pages
 
     let background = CGGradient(colorsSpace: ImageUtil.sRGB, colors: [color("#FFF3B0"), color("#FFC2D6")] as CFArray, locations: [0, 1])!
     context.drawLinearGradient(background, start: .zero, end: CGPoint(x: 0, y: side), options: [])

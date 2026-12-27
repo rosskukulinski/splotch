@@ -159,7 +159,9 @@ struct SettingsView: View {
                 } header: {
                     Text("Coloring")
                 } footer: {
-                    Text("With Apple Pencil only, fingers move and zoom the page instead of coloring. Magic lines keep crayon strokes inside the shape where they start.")
+                    Text(
+                        "With Apple Pencil only, fingers move and zoom the page instead of coloring. Magic lines keep crayon strokes inside the shape where they start."
+                    )
                 }
 
                 Section {
@@ -173,7 +175,9 @@ struct SettingsView: View {
                 } header: {
                     Text("This copy of Splotch")
                 } footer: {
-                    Text("Splotch is free and open source: no ads, no accounts, no tracking, and nothing leaves this iPad unless you share it.")
+                    Text(
+                        "Splotch is free and open source: no ads, no accounts, no tracking, and nothing leaves this iPad unless you share it."
+                    )
                 }
             }
             .navigationTitle("Grown-up Settings")

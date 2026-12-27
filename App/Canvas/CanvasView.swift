@@ -233,7 +233,8 @@ final class CanvasPageView: UIView {
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard activeTouch == nil, canvasSize > 0, let controller,
-              let touch = touches.first(where: canDraw) else { return }
+            let touch = touches.first(where: canDraw)
+        else { return }
         activeTouch = touch
         touchStartInWindow = touch.location(in: nil)
         isTap = true

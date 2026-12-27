@@ -253,7 +253,8 @@ public struct RegionMap: Sendable {
                                 if (xx > 0 && p[local - 1] != 0)
                                     || (xx < rw - 1 && p[local + 1] != 0)
                                     || (yy > 0 && p[local - rw] != 0)
-                                    || (yy < rect.height - 1 && p[local + rw] != 0) {
+                                    || (yy < rect.height - 1 && p[local + rw] != 0)
+                                {
                                     a[local] = 255
                                 }
                             }
@@ -276,7 +277,8 @@ public struct RegionMap: Sendable {
                         if (x > 0 && w[index - 1] != 0)
                             || (x < width - 1 && w[index + 1] != 0)
                             || (y > 0 && w[index - width] != 0)
-                            || (y < height - 1 && w[index + width] != 0) {
+                            || (y < height - 1 && w[index + width] != 0)
+                        {
                             o[index] = 1
                         }
                     }
@@ -385,7 +387,8 @@ public enum FloodFill {
                     if (xx > 0 && previous[local - 1] != 0)
                         || (xx < rect.width - 1 && previous[local + 1] != 0)
                         || (yy > 0 && previous[local - rect.width] != 0)
-                        || (yy < rect.height - 1 && previous[local + rect.width] != 0) {
+                        || (yy < rect.height - 1 && previous[local + rect.width] != 0)
+                    {
                         alpha[local] = 255
                     }
                 }
