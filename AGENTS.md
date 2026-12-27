@@ -14,9 +14,9 @@ CI (`.github/workflows/ci.yml`, workflow `CI`) runs two jobs on `macos-latest`:
 
 - `Engine tests + page validation`: `swift test` in `Packages/ColoringKit`,
   then `swift run -c release pagetool catalog ../../Content/catalog.json`.
-- `Build iPad app (simulator, unsigned)`: `xcodegen generate`, then
-  `xcodebuild build -project Splotch.xcodeproj -scheme Splotch
-  -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO`.
+- `Build and test iPad app (simulator, unsigned)`: `make test-app`, which
+  generates the project, builds it and runs `AppTests/` on an iPad simulator
+  (`scripts/test-app.sh` picks an installed one).
 
 A PR merges when both are green and the reviewer agent's LGTM is on the head
 commit; the `agent-dispatch/merge-gate` status that the `main` ruleset
@@ -28,14 +28,15 @@ Locally, the Command Line Tools are enough for everything but the app build:
 make test        # CI's swift test (Swift Testing; about 20 s from cold)
 make pages       # CI's pagetool catalog: 0 errors is the bar, warnings are not fatal
 make typecheck   # type-checks App/ against the Mac Catalyst SDK (stand-in for the CI build)
-make build-sim   # the real CI build; needs full Xcode and XcodeGen
+make build-sim   # simulator build only; needs full Xcode and XcodeGen
+make test-app    # CI's app job; also needs an iOS simulator runtime
 ```
 
 `make typecheck` (`scripts/typecheck-app.sh`) is an approximation: it swaps
 `@State` for the property wrapper because the SwiftUI macro plugin ships only
 with Xcode, and it compiles against Catalyst interfaces. It finds most
 mistakes in `App/`, not all. If you changed `App/` and can't run
-`make build-sim`, say so in the PR.
+`make test-app`, say so in the PR.
 
 ## Layout
 
@@ -50,6 +51,7 @@ mistakes in `App/`, not all. If you changed `App/` and can't run
 - `App/`: `AppModel` (catalog, store, the open canvas), `Canvas/`
   (`CanvasController` owns tools, undo and autosave; `CanvasView` is the UIKit
   touch and tile layer), `Screens/`, `Components/` (parent gate, theme).
+- `AppTests/`: Swift Testing suites that run inside the app (autosave so far).
 - `Content/`: `catalog.json` + `pages/*.svg`, bundled as a folder reference.
 - `Config/`: `App.xcconfig` with `#include? "Local.xcconfig"` for the
   developer's team and bundle prefix (git-ignored). `project.yml` is the
