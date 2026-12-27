@@ -110,15 +110,17 @@ extension LineArt {
     public func rasterizeCoverage(size: Int) -> [UInt8] {
         var gray = [UInt8](repeating: 255, count: size * size)
         gray.withUnsafeMutableBytes { buffer in
-            guard let context = CGContext(
-                data: buffer.baseAddress,
-                width: size,
-                height: size,
-                bitsPerComponent: 8,
-                bytesPerRow: size,
-                space: CGColorSpaceCreateDeviceGray(),
-                bitmapInfo: CGImageAlphaInfo.none.rawValue
-            ) else { return }
+            guard
+                let context = CGContext(
+                    data: buffer.baseAddress,
+                    width: size,
+                    height: size,
+                    bitsPerComponent: 8,
+                    bytesPerRow: size,
+                    space: CGColorSpaceCreateDeviceGray(),
+                    bitmapInfo: CGImageAlphaInfo.none.rawValue
+                )
+            else { return }
             context.translateBy(x: 0, y: CGFloat(size))
             context.scaleBy(x: 1, y: -1)
             context.setShouldAntialias(true)

@@ -1,6 +1,7 @@
 import CoreGraphics
 import Foundation
 import Testing
+
 @testable import ColoringKit
 
 @Suite("Generators")
@@ -34,9 +35,9 @@ struct GeneratorTests {
 struct LibraryTests {
     @Test func catalogDecodes() throws {
         let json = """
-        {"version": 1, "categories": [{"id": "ocean", "title": "Under the Sea", "symbol": "fish", "color": "#4CC9F0",
-          "pages": [{"id": "fish", "title": "Friendly Fish", "file": "pages/fish.svg", "difficulty": "easy"}]}]}
-        """
+            {"version": 1, "categories": [{"id": "ocean", "title": "Under the Sea", "symbol": "fish", "color": "#4CC9F0",
+              "pages": [{"id": "fish", "title": "Friendly Fish", "file": "pages/fish.svg", "difficulty": "easy"}]}]}
+            """
         let catalog = try JSONDecoder().decode(PageCatalog.self, from: Data(json.utf8))
         #expect(catalog.allPages.map(\.id) == ["fish"])
         #expect(catalog.page(withID: "fish")?.difficulty == .easy)

@@ -19,16 +19,20 @@ private struct ParentGateModifier: ViewModifier {
     @State private var approved: GatedAction?
 
     func body(content: Content) -> some View {
-        content.sheet(item: $request, onDismiss: {
-            // Run after the sheet is gone, so the action can present its own sheet.
-            let action = approved
-            approved = nil
-            action?.action()
-        }) { request in
-            ParentGateView(reason: request.reason) {
-                approved = request
+        content.sheet(
+            item: $request,
+            onDismiss: {
+                // Run after the sheet is gone, so the action can present its own sheet.
+                let action = approved
+                approved = nil
+                action?.action()
+            },
+            content: { request in
+                ParentGateView(reason: request.reason) {
+                    approved = request
+                }
             }
-        }
+        )
     }
 }
 

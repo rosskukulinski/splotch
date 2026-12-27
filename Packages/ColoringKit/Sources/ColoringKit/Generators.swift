@@ -102,7 +102,7 @@ enum Generators {
             let angle = offset + CGFloat(k) * 2 * .pi / CGFloat(count)
             let start = polar(inner, angle), end = polar(outer, angle), mid = polar(middle, angle)
             let nx = -sin(angle), ny = cos(angle)
-            let bulge = halfWidth * 1.9   // a quadratic's apex sits halfway to its control point
+            let bulge = halfWidth * 1.9  // a quadratic's apex sits halfway to its control point
             let path = CGMutablePath()
             path.move(to: start)
             path.addQuadCurve(to: end, control: CGPoint(x: mid.x + nx * bulge, y: mid.y + ny * bulge))
@@ -165,7 +165,8 @@ enum Generators {
         case 0: frame = circle(440)
         case 1: frame = StampShape.heart.path(center: CGPoint(x: 500, y: 520), diameter: 900)
         case 2: frame = StampShape.star.path(center: CGPoint(x: 500, y: 535), diameter: 960)
-        default: frame = CGPath(roundedRect: CGRect(x: 70, y: 70, width: 860, height: 860), cornerWidth: 90, cornerHeight: 90, transform: nil)
+        default:
+            frame = CGPath(roundedRect: CGRect(x: 70, y: 70, width: 860, height: 860), cornerWidth: 90, cornerHeight: 90, transform: nil)
         }
         var chords: [(angle: CGFloat, offset: CGFloat)] = []
         let target = random.int(7...10)
@@ -248,12 +249,13 @@ enum Generators {
                 .concatenating(CGAffineTransform(scaleX: scale, y: -scale))
                 .concatenating(CGAffineTransform(translationX: target.x, y: target.y))
             elements.append(LineArt.Element(path: path, transform: transform, fill: nil, stroke: .black, strokeWidth: 7 / scale))
-            occupied.append(CGRect(
-                x: target.x - box.width * scale / 2,
-                y: target.y - box.height * scale / 2,
-                width: box.width * scale,
-                height: box.height * scale
-            ).insetBy(dx: -24, dy: -24))
+            occupied.append(
+                CGRect(
+                    x: target.x - box.width * scale / 2,
+                    y: target.y - box.height * scale / 2,
+                    width: box.width * scale,
+                    height: box.height * scale
+                ).insetBy(dx: -24, dy: -24))
         }
         let shapes: [StampShape] = [.star, .heart, .sparkle]
         var placed = 0, attempts = 0
@@ -274,9 +276,11 @@ enum Generators {
         guard text.count > 9 else { return [text] }
         let spaces = text.indices.filter { text[$0] == " " }
         let middle = text.count / 2
-        guard let best = spaces.min(by: {
-            abs(text.distance(from: text.startIndex, to: $0) - middle) < abs(text.distance(from: text.startIndex, to: $1) - middle)
-        }) else { return [text] }
+        guard
+            let best = spaces.min(by: {
+                abs(text.distance(from: text.startIndex, to: $0) - middle) < abs(text.distance(from: text.startIndex, to: $1) - middle)
+            })
+        else { return [text] }
         let first = text[..<best].trimmingCharacters(in: .whitespaces)
         let second = text[text.index(after: best)...].trimmingCharacters(in: .whitespaces)
         return [first, second].filter { !$0.isEmpty }

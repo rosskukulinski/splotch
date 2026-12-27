@@ -53,9 +53,9 @@ public enum SVGLineArt {
 
 final class SVGParserDelegate: NSObject, XMLParserDelegate {
     struct Style {
-        var fill: LineArt.Ink? = .black   // SVG default fill is black
+        var fill: LineArt.Ink? = .black  // SVG default fill is black
         var fillRule: CGPathFillRule = .winding
-        var stroke: LineArt.Ink?          // SVG default stroke is none
+        var stroke: LineArt.Ink?  // SVG default stroke is none
         var strokeWidth: CGFloat = 1
         var lineCap: CGLineCap = .butt
         var lineJoin: CGLineJoin = .miter
@@ -163,16 +163,17 @@ final class SVGParserDelegate: NSObject, XMLParserDelegate {
     private func add(_ path: CGPath, style: Style) {
         let strokes = style.stroke != nil && style.strokeWidth > 0
         guard style.fill != nil || strokes else { return }
-        elements.append(LineArt.Element(
-            path: path,
-            transform: style.transform,
-            fill: style.fill,
-            fillRule: style.fillRule,
-            stroke: strokes ? style.stroke : nil,
-            strokeWidth: style.strokeWidth,
-            lineCap: style.lineCap,
-            lineJoin: style.lineJoin
-        ))
+        elements.append(
+            LineArt.Element(
+                path: path,
+                transform: style.transform,
+                fill: style.fill,
+                fillRule: style.fillRule,
+                stroke: strokes ? style.stroke : nil,
+                strokeWidth: style.strokeWidth,
+                lineCap: style.lineCap,
+                lineJoin: style.lineJoin
+            ))
     }
 
     static func ink(_ raw: String, inherited: LineArt.Ink?) -> LineArt.Ink? {
@@ -222,7 +223,8 @@ final class SVGParserDelegate: NSObject, XMLParserDelegate {
             return CGRect(x: numbers[0], y: numbers[1], width: numbers[2], height: numbers[3])
         }
         if let width = attributes["width"].flatMap(length), let height = attributes["height"].flatMap(length),
-           width > 0, height > 0 {
+            width > 0, height > 0
+        {
             return CGRect(x: 0, y: 0, width: width, height: height)
         }
         return nil
@@ -303,7 +305,7 @@ struct NumberScanner {
     mutating func skipSeparators() {
         while index < bytes.count {
             switch bytes[index] {
-            case 0x20, 0x09, 0x0A, 0x0D, 0x2C: index += 1   // space, tab, LF, CR, comma
+            case 0x20, 0x09, 0x0A, 0x0D, 0x2C: index += 1  // space, tab, LF, CR, comma
             default: return
             }
         }
@@ -328,10 +330,16 @@ struct NumberScanner {
         let start = index
         if index < bytes.count, bytes[index] == UInt8(ascii: "+") || bytes[index] == UInt8(ascii: "-") { index += 1 }
         var digits = 0
-        while index < bytes.count, Self.isDigit(bytes[index]) { index += 1; digits += 1 }
+        while index < bytes.count, Self.isDigit(bytes[index]) {
+            index += 1
+            digits += 1
+        }
         if index < bytes.count, bytes[index] == UInt8(ascii: ".") {
             index += 1
-            while index < bytes.count, Self.isDigit(bytes[index]) { index += 1; digits += 1 }
+            while index < bytes.count, Self.isDigit(bytes[index]) {
+                index += 1
+                digits += 1
+            }
         }
         guard digits > 0 else {
             index = start
@@ -357,8 +365,12 @@ struct NumberScanner {
         skipSeparators()
         guard index < bytes.count else { throw SVGError.pathData("expected an arc flag") }
         switch bytes[index] {
-        case UInt8(ascii: "0"): index += 1; return false
-        case UInt8(ascii: "1"): index += 1; return true
+        case UInt8(ascii: "0"):
+            index += 1
+            return false
+        case UInt8(ascii: "1"):
+            index += 1
+            return true
         default: throw SVGError.pathData("expected an arc flag at offset \(index)")
         }
     }
@@ -379,7 +391,7 @@ enum PathData {
         var current = CGPoint.zero
         var subpathStart = CGPoint.zero
         var lastControl: CGPoint?
-        var previous: UInt8 = 0   // uppercase letter of the previous segment
+        var previous: UInt8 = 0  // uppercase letter of the previous segment
         var command: UInt8 = 0
         var needsMove = true
 

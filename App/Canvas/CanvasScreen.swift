@@ -158,12 +158,12 @@ private struct MagicLinesToggle: View {
                     Label(isOn ? "Magic lines on" : "Magic lines off", systemImage: "wand.and.stars")
                 }
             }
-                .font(Theme.rounded(17, .bold))
-                .padding(.horizontal, 14)
-                .frame(height: 48)
-                .background(isOn ? Color.purple : Color.white, in: Capsule())
-                .foregroundStyle(isOn ? Color.white : Theme.ink)
-                .shadow(color: .black.opacity(0.06), radius: 4, y: 2)
+            .font(Theme.rounded(17, .bold))
+            .padding(.horizontal, 14)
+            .frame(height: 48)
+            .background(isOn ? Color.purple : Color.white, in: Capsule())
+            .foregroundStyle(isOn ? Color.white : Theme.ink)
+            .shadow(color: .black.opacity(0.06), radius: 4, y: 2)
         }
         .buttonStyle(SquishyButtonStyle())
         .accessibilityLabel(isOn ? "Magic lines on" : "Magic lines off")
