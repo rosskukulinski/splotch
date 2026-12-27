@@ -53,12 +53,15 @@ struct HomeView: View {
         .sheet(isPresented: $showSettings) {
             SettingsView()
         }
-        .sheet(isPresented: $askName, onDismiss: {
-            if let name = pendingName {
-                pendingName = nil
-                model.openGenerated(.nameArt, text: name)
+        .sheet(
+            isPresented: $askName,
+            onDismiss: {
+                if let name = pendingName {
+                    pendingName = nil
+                    model.openGenerated(.nameArt, text: name)
+                }
             }
-        }) {
+        ) {
             NameArtSheet { pendingName = $0 }
         }
         .onChange(of: photo) { _, item in

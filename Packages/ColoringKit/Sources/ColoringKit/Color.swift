@@ -97,80 +97,90 @@ public struct Palette: Hashable, Sendable, Identifiable {
 
 /// The built-in palettes. Order matters: the first palette is the default.
 public enum Palettes {
-    public static let rainbow = Palette(id: "rainbow", name: "Rainbow", colors: [
-        NamedColor("Cherry Red", "#E63946"),
-        NamedColor("Tangerine", "#F77F00"),
-        NamedColor("Sunshine", "#FFD60A"),
-        NamedColor("Lime", "#8AC926"),
-        NamedColor("Grass", "#2A9D3F"),
-        NamedColor("Teal", "#2EC4B6"),
-        NamedColor("Sky", "#4CC9F0"),
-        NamedColor("Ocean", "#1D4ED8"),
-        NamedColor("Grape", "#7B2CBF"),
-        NamedColor("Bubblegum", "#FF70A6"),
-        NamedColor("Chocolate", "#7F4F24"),
-        NamedColor("Charcoal", "#343A40"),
-        NamedColor("Silver", "#ADB5BD"),
-        NamedColor("Snow", "#FFFFFF"),
-    ])
+    public static let rainbow = Palette(
+        id: "rainbow", name: "Rainbow",
+        colors: [
+            NamedColor("Cherry Red", "#E63946"),
+            NamedColor("Tangerine", "#F77F00"),
+            NamedColor("Sunshine", "#FFD60A"),
+            NamedColor("Lime", "#8AC926"),
+            NamedColor("Grass", "#2A9D3F"),
+            NamedColor("Teal", "#2EC4B6"),
+            NamedColor("Sky", "#4CC9F0"),
+            NamedColor("Ocean", "#1D4ED8"),
+            NamedColor("Grape", "#7B2CBF"),
+            NamedColor("Bubblegum", "#FF70A6"),
+            NamedColor("Chocolate", "#7F4F24"),
+            NamedColor("Charcoal", "#343A40"),
+            NamedColor("Silver", "#ADB5BD"),
+            NamedColor("Snow", "#FFFFFF"),
+        ])
 
-    public static let pastel = Palette(id: "pastel", name: "Pastel", colors: [
-        NamedColor("Blush", "#FFC8DD"),
-        NamedColor("Rose", "#F4ACB7"),
-        NamedColor("Peach", "#FFD6A5"),
-        NamedColor("Butter", "#FDFFB6"),
-        NamedColor("Mint", "#B9FBC0"),
-        NamedColor("Pistachio", "#D8F3DC"),
-        NamedColor("Seafoam", "#98F5E1"),
-        NamedColor("Baby Blue", "#A2D2FF"),
-        NamedColor("Powder", "#BDE0FE"),
-        NamedColor("Lilac", "#CDB4DB"),
-        NamedColor("Lavender", "#E4C1F9"),
-        NamedColor("Cream", "#FFF1E6"),
-    ])
+    public static let pastel = Palette(
+        id: "pastel", name: "Pastel",
+        colors: [
+            NamedColor("Blush", "#FFC8DD"),
+            NamedColor("Rose", "#F4ACB7"),
+            NamedColor("Peach", "#FFD6A5"),
+            NamedColor("Butter", "#FDFFB6"),
+            NamedColor("Mint", "#B9FBC0"),
+            NamedColor("Pistachio", "#D8F3DC"),
+            NamedColor("Seafoam", "#98F5E1"),
+            NamedColor("Baby Blue", "#A2D2FF"),
+            NamedColor("Powder", "#BDE0FE"),
+            NamedColor("Lilac", "#CDB4DB"),
+            NamedColor("Lavender", "#E4C1F9"),
+            NamedColor("Cream", "#FFF1E6"),
+        ])
 
-    public static let skin = Palette(id: "skin", name: "Skin Tones", colors: [
-        NamedColor("Porcelain", "#FFE8D6"),
-        NamedColor("Peach Cream", "#FFDBC0"),
-        NamedColor("Sand", "#F1C7A1"),
-        NamedColor("Honey", "#E0AC7E"),
-        NamedColor("Caramel", "#C68A5A"),
-        NamedColor("Cinnamon", "#A86B43"),
-        NamedColor("Chestnut", "#8A5434"),
-        NamedColor("Cocoa", "#6B3F26"),
-        NamedColor("Espresso", "#4A2B1A"),
-        NamedColor("Strawberry Blonde", "#E8A87C"),
-        NamedColor("Golden Hair", "#F2C14E"),
-        NamedColor("Auburn", "#A0522D"),
-    ])
+    public static let skin = Palette(
+        id: "skin", name: "Skin Tones",
+        colors: [
+            NamedColor("Porcelain", "#FFE8D6"),
+            NamedColor("Peach Cream", "#FFDBC0"),
+            NamedColor("Sand", "#F1C7A1"),
+            NamedColor("Honey", "#E0AC7E"),
+            NamedColor("Caramel", "#C68A5A"),
+            NamedColor("Cinnamon", "#A86B43"),
+            NamedColor("Chestnut", "#8A5434"),
+            NamedColor("Cocoa", "#6B3F26"),
+            NamedColor("Espresso", "#4A2B1A"),
+            NamedColor("Strawberry Blonde", "#E8A87C"),
+            NamedColor("Golden Hair", "#F2C14E"),
+            NamedColor("Auburn", "#A0522D"),
+        ])
 
-    public static let nature = Palette(id: "nature", name: "Nature", colors: [
-        NamedColor("Leaf", "#52B788"),
-        NamedColor("Forest", "#2D6A4F"),
-        NamedColor("Moss", "#6A994E"),
-        NamedColor("Spring", "#A7C957"),
-        NamedColor("Bark", "#6F4E37"),
-        NamedColor("Beach Sand", "#E9C46A"),
-        NamedColor("Clay", "#E76F51"),
-        NamedColor("Sunflower", "#FFB703"),
-        NamedColor("Berry", "#9D0208"),
-        NamedColor("Morning Sky", "#8ECAE6"),
-        NamedColor("Lake", "#219EBC"),
-        NamedColor("Stone", "#8D99AE"),
-    ])
+    public static let nature = Palette(
+        id: "nature", name: "Nature",
+        colors: [
+            NamedColor("Leaf", "#52B788"),
+            NamedColor("Forest", "#2D6A4F"),
+            NamedColor("Moss", "#6A994E"),
+            NamedColor("Spring", "#A7C957"),
+            NamedColor("Bark", "#6F4E37"),
+            NamedColor("Beach Sand", "#E9C46A"),
+            NamedColor("Clay", "#E76F51"),
+            NamedColor("Sunflower", "#FFB703"),
+            NamedColor("Berry", "#9D0208"),
+            NamedColor("Morning Sky", "#8ECAE6"),
+            NamedColor("Lake", "#219EBC"),
+            NamedColor("Stone", "#8D99AE"),
+        ])
 
-    public static let neon = Palette(id: "neon", name: "Neon", colors: [
-        NamedColor("Neon Pink", "#FF2E93"),
-        NamedColor("Fuchsia", "#FF00CC"),
-        NamedColor("Laser Purple", "#B400FF"),
-        NamedColor("Electric Blue", "#0066FF"),
-        NamedColor("Cyber Cyan", "#00E5FF"),
-        NamedColor("Neon Green", "#39FF14"),
-        NamedColor("Electric Lime", "#CCFF00"),
-        NamedColor("Highlighter", "#FFF200"),
-        NamedColor("Neon Orange", "#FF6B00"),
-        NamedColor("Hot Red", "#FF1744"),
-    ])
+    public static let neon = Palette(
+        id: "neon", name: "Neon",
+        colors: [
+            NamedColor("Neon Pink", "#FF2E93"),
+            NamedColor("Fuchsia", "#FF00CC"),
+            NamedColor("Laser Purple", "#B400FF"),
+            NamedColor("Electric Blue", "#0066FF"),
+            NamedColor("Cyber Cyan", "#00E5FF"),
+            NamedColor("Neon Green", "#39FF14"),
+            NamedColor("Electric Lime", "#CCFF00"),
+            NamedColor("Highlighter", "#FFF200"),
+            NamedColor("Neon Orange", "#FF6B00"),
+            NamedColor("Hot Red", "#FF1744"),
+        ])
 
     public static let all: [Palette] = [rainbow, pastel, skin, nature, neon]
 }

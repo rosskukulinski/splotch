@@ -1,6 +1,7 @@
 import CoreGraphics
 import Foundation
 import Testing
+
 @testable import ColoringKit
 
 @Suite("Coloring session")
@@ -74,7 +75,8 @@ struct SessionTests {
 
     @Test func cancelledStrokesLeaveNoTrace() throws {
         let session = session()
-        session.beginStroke(at: StrokePoint(x: 100, y: 100), brush: BrushSettings(kind: .marker, color: blue, width: 20), stayInLines: false)
+        session.beginStroke(
+            at: StrokePoint(x: 100, y: 100), brush: BrushSettings(kind: .marker, color: blue, width: 20), stayInLines: false)
         session.continueStroke([StrokePoint(x: 140, y: 100)])
         session.cancelStroke()
         #expect(session.isEmpty)
@@ -114,7 +116,8 @@ struct SessionTests {
         let snapshot = try #require(session.snapshot().render())
         for (x, y) in [(100, 100), (100, 60), (5, 5), (50, 100)] {
             let a = pixel(live, x: x, y: y), b = pixel(snapshot, x: x, y: y)
-            #expect(abs(Int(a.r) - Int(b.r)) <= 2 && abs(Int(a.g) - Int(b.g)) <= 2 && abs(Int(a.b) - Int(b.b)) <= 2, "(\(x),\(y)) \(a) vs \(b)")
+            #expect(
+                abs(Int(a.r) - Int(b.r)) <= 2 && abs(Int(a.g) - Int(b.g)) <= 2 && abs(Int(a.b) - Int(b.b)) <= 2, "(\(x),\(y)) \(a) vs \(b)")
         }
         let thumb = try #require(session.snapshot().render(side: 50))
         #expect(thumb.width == 50 && thumb.height == 50)

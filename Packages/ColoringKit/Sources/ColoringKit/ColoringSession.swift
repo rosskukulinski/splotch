@@ -44,15 +44,17 @@ public struct PreparedPage: @unchecked Sendable {
         // 1. The picture alone, in gray (transparency becomes white paper).
         var gray = [UInt8](repeating: 255, count: width * height)
         gray.withUnsafeMutableBytes { buffer in
-            guard let context = CGContext(
-                data: buffer.baseAddress,
-                width: width,
-                height: height,
-                bitsPerComponent: 8,
-                bytesPerRow: width,
-                space: CGColorSpaceCreateDeviceGray(),
-                bitmapInfo: CGImageAlphaInfo.none.rawValue
-            ) else { return }
+            guard
+                let context = CGContext(
+                    data: buffer.baseAddress,
+                    width: width,
+                    height: height,
+                    bitsPerComponent: 8,
+                    bytesPerRow: width,
+                    space: CGColorSpaceCreateDeviceGray(),
+                    bitmapInfo: CGImageAlphaInfo.none.rawValue
+                )
+            else { return }
             context.setFillColor(gray: 1, alpha: 1)
             context.fill(CGRect(x: 0, y: 0, width: width, height: height))
             context.interpolationQuality = .high
@@ -175,15 +177,17 @@ public final class ColoringSession {
         inkLayer = RGBABuffer(width: page.size, height: page.size)
         let stroke = RGBABuffer(width: page.size, height: page.size)
         strokeLayer = stroke
-        guard let context = CGContext(
-            data: stroke.data,
-            width: page.size,
-            height: page.size,
-            bitsPerComponent: 8,
-            bytesPerRow: stroke.bytesPerRow,
-            space: ImageUtil.sRGB,
-            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
-        ) else {
+        guard
+            let context = CGContext(
+                data: stroke.data,
+                width: page.size,
+                height: page.size,
+                bitsPerComponent: 8,
+                bytesPerRow: stroke.bytesPerRow,
+                space: ImageUtil.sRGB,
+                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+            )
+        else {
             fatalError("ColoringSession: could not create the stroke context")
         }
         context.translateBy(x: 0, y: CGFloat(page.size))
@@ -482,15 +486,17 @@ public final class ColoringSession {
     public func compositeImage(includeLineArt: Bool = true, side: Int? = nil) -> CGImage? {
         guard let base = composeTile(PixelRect.square(size)) else { return nil }
         let target = side ?? size
-        guard let context = CGContext(
-            data: nil,
-            width: target,
-            height: target,
-            bitsPerComponent: 8,
-            bytesPerRow: 0,
-            space: ImageUtil.sRGB,
-            bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
-        ) else { return nil }
+        guard
+            let context = CGContext(
+                data: nil,
+                width: target,
+                height: target,
+                bitsPerComponent: 8,
+                bytesPerRow: 0,
+                space: ImageUtil.sRGB,
+                bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
+            )
+        else { return nil }
         context.interpolationQuality = .high
         let rect = CGRect(x: 0, y: 0, width: target, height: target)
         context.draw(base, in: rect)
@@ -551,7 +557,9 @@ public final class ColoringSession {
         strokeContext.setFillColor(red: CGFloat(color.r) / 255, green: CGFloat(color.g) / 255, blue: CGFloat(color.b) / 255, alpha: 1)
     }
 
-    private func drawSegment(_ stroke: inout ActiveStroke, from a: CGPoint, control: CGPoint?, to b: CGPoint, pressure: CGFloat) -> PixelRect {
+    private func drawSegment(_ stroke: inout ActiveStroke, from a: CGPoint, control: CGPoint?, to b: CGPoint, pressure: CGFloat)
+        -> PixelRect
+    {
         let width = stroke.brush.strokeWidth(pressure: pressure)
         let color = strokeColor(stroke)
         strokeContext.setStrokeColor(red: CGFloat(color.r) / 255, green: CGFloat(color.g) / 255, blue: CGFloat(color.b) / 255, alpha: 1)
@@ -589,7 +597,8 @@ public final class ColoringSession {
             let offset = CGFloat(stroke.random.nextDouble() * 2 - 1) * width * 0.45
             let p = CGPoint(x: a.x + (b.x - a.x) * t + nx * offset, y: a.y + (b.y - a.y) * t + ny * offset)
             let radius = width * CGFloat(0.12 + stroke.random.nextDouble() * 0.22)
-            let tint = stroke.random.nextDouble() < 0.8
+            let tint =
+                stroke.random.nextDouble() < 0.8
                 ? stroke.brush.color.mixed(with: .white, amount: 0.55 + stroke.random.nextDouble() * 0.4)
                 : stroke.brush.color.mixed(with: .black, amount: 0.25)
             setFill(tint)
